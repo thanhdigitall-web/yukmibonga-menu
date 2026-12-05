@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YUKMIBONGA (육미본가) — Premium Fresh Meat · Korea BBQ House</title>
+  <meta name="description" content="Nhà hàng nướng Hàn Quốc Yukmi Bonga (육미본가) — Thịt bò, sườn cừu, thịt heo ủ rượu vang thượng hạng, miễn phí quầy salad & nước ngọt refill. Xem thực đơn đầy đủ chỉ với 1 click." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Noto+Sans+KR:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Subtle dark stone texture overlay -->
+  <div class="stone-bg" aria-hidden="true"></div>
+
+  <!-- Sticky Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand-lockup" aria-label="Yukmibonga Trang chủ">
+        <span class="brand-seal" aria-hidden="true">
+          <svg viewBox="0 0 120 120" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="60" cy="60" r="55" stroke="currentColor" stroke-width="4" />
+            <line x1="60" y1="7" x2="60" y2="113" stroke="currentColor" stroke-width="3" />
+            <line x1="7" y1="60" x2="113" y2="60" stroke="currentColor" stroke-width="3" />
+            <text x="33" y="47" text-anchor="middle" fill="currentColor" font-size="30" font-weight="700" font-family="'Noto Sans KR', sans-serif">육</text>
+            <text x="86" y="47" text-anchor="middle" fill="currentColor" font-size="30" font-weight="700" font-family="'Noto Sans KR', sans-serif">미</text>
+            <text x="33" y="96" text-anchor="middle" fill="currentColor" font-size="30" font-weight="700" font-family="'Noto Sans KR', sans-serif">본</text>
+            <text x="86" y="96" text-anchor="middle" fill="currentColor" font-size="30" font-weight="700" font-family="'Noto Sans KR', sans-serif">가</text>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-kr">육미본가</span>
+          <span class="brand-en">YUKMIBONGA <span class="red-stamp-mini" aria-hidden="true">肉味</span></span>
+        </span>
+      </a>
+
+      <nav class="header-actions" aria-label="Điều hướng chính">
+        <div class="lang-switch" role="group" aria-label="Chọn ngôn ngữ">
+          <button type="button" class="lang-btn active" data-lang="vi">VI</button>
+          <button type="button" class="lang-btn" data-lang="kr">KR</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="openOriginalMenuBtn">
+          <span class="icon-pages" aria-hidden="true">▤</span>
+          <span data-i18n="nav_original">Ảnh Menu Gốc</span>
+        </button>
+        <a href="#menu" class="btn btn-primary btn-sm" id="headerMenuCta">
+          <span data-i18n="nav_menu">Xem Menu</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-frame">
+        <div class="hero-content">
+          <div class="hero-seal" aria-hidden="true">
+            <svg viewBox="0 0 120 120" width="92" height="92" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="60" cy="60" r="55" stroke="currentColor" stroke-width="3.6" />
+              <line x1="60" y1="6" x2="60" y2="114" stroke="currentColor" stroke-width="2.6" />
+              <line x1="6" y1="60" x2="114" y2="60" stroke="currentColor" stroke-width="2.6" />
+              <text x="33" y="47" text-anchor="middle" fill="currentColor" font-size="31" font-weight="700" font-family="'Noto Sans KR', sans-serif">육</text>
+              <text x="86" y="47" text-anchor="middle" fill="currentColor" font-size="31" font-weight="700" font-family="'Noto Sans KR', sans-serif">미</text>
+              <text x="33" y="96" text-anchor="middle" fill="currentColor" font-size="31" font-weight="700" font-family="'Noto Sans KR', sans-serif">본</text>
+              <text x="86" y="96" text-anchor="middle" fill="currentColor" font-size="31" font-weight="700" font-family="'Noto Sans KR', sans-serif">가</text>
+            </svg>
+          </div>
+
+          <p class="hero-kr-title">육 미 본 가</p>
+          <p class="hero-en-sub">Y U K M I B O N G A <span class="red-stamp-mini" aria-hidden="true">肉味</span></p>
+
+          <h1 class="hero-headline">Premium Fresh Meat<br /><span>Korea BBQ House</span></h1>
+
+          <p class="hero-desc" data-i18n="hero_desc">
+            Tinh hoa thịt bò, sườn cừu &amp; thịt heo ủ rượu vang chuẩn vị Hàn Quốc. Thưởng thức ngay quầy Salad &amp; nước ngọt refill miễn phí khi gọi món thịt chính.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#menu" class="btn btn-primary btn-lg" id="heroMenuBtn">
+              <span data-i18n="hero_cta_menu">Xem Menu Ngay</span>
+              <span class="btn-arrow" aria-hidden="true">↓</span>
+            </a>
+            <button type="button" class="btn btn-outline btn-lg" id="heroOriginalBtn">
+              <span data-i18n="hero_cta_pages">Xem 12 Trang Menu Ảnh Gốc</span>
+            </button>
+          </div>
+
+          <ul class="hero-perks">
+            <li>
+              <span class="perk-badge perk-gold">PREMIUM</span>
+              <span data-i18n="perk_1">Thịt ủ rượu vang nhiệt độ thấp</span>
+            </li>
+            <li>
+              <span class="perk-badge perk-red">FREE</span>
+              <span data-i18n="perk_2">Quầy Salad 10 món &amp; Soda Refill miễn phí</span>
+            </li>
+            <li>
+              <span class="perk-badge perk-dark">TAKEOUT</span>
+              <span data-i18n="perk_3">Ghẹ sống sốt cay 500g mang về</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Visual Signature Showcase Strip -->
+        <div class="hero-showcase" aria-label="Món nổi bật">
+          <a href="#cat-beef-lamb" class="showcase-card showcase-featured">
+            <img src="./assets/dishes/lamb-french-rack.jpg" alt="Sườn Cừu Cắt Pháp Thượng Hạng" loading="eager" />
+            <div class="showcase-overlay">
+              <span class="badge-premium">PREMIUM</span>
+              <strong>Sườn Cừu Cắt Pháp Thượng Hạng</strong>
+              <span>480,000đ (200g)</span>
+            </div>
+          </a>
+          <div class="showcase-stack">
+            <a href="#cat-beef-lamb" class="showcase-card">
+              <img src="./assets/dishes/wine-beef-rib.jpg" alt="Dẻ Sườn Bò Cao Cấp Ủ Rượu Vang" loading="eager" />
+              <div class="showcase-overlay">
+                <strong>Dẻ Sườn Bò Ủ Rượu Vang</strong>
+                <span>360,000đ (180g)</span>
+              </div>
+            </a>
+            <a href="#cat-crab" class="showcase-card">
+              <img src="./assets/dishes/spicy-raw-crab.jpg" alt="Ghẹ Sống Sốt Cay Kiểu Hàn" loading="eager" />
+              <div class="showcase-overlay">
+                <strong>Ghẹ Sống Sốt Cay · 양념게장</strong>
+                <span>100,000đ / 350,000đ</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Instant Menu Section -->
+    <section class="menu-section" id="menu">
+      <div class="menu-sticky-bar">
+        <div class="container">
+          <div class="menu-bar-top">
+            <div>
+              <p class="section-eyebrow" data-i18n="menu_eyebrow">THỰC ĐƠN CHÍNH THỨC</p>
+              <h2 class="section-title" data-i18n="menu_title">Menu Yukmibonga</h2>
+            </div>
+            <div class="menu-search-wrap">
+              <input
+                type="search"
+                id="menuSearchInput"
+                class="menu-search"
+                placeholder="Tìm món ăn (VD: sườn bò, ba chỉ, mỳ lạnh...)"
+                aria-label="Tìm kiếm món ăn trong menu"
+              />
+            </div>
+          </div>
+
+          <!-- 1-Click Category Filter Tabs -->
+          <div class="category-tabs" role="tablist" aria-label="Danh mục món ăn">
+            <button type="button" class="cat-tab active" data-category="all" data-i18n="tab_all">Tất cả</button>
+            <button type="button" class="cat-tab" data-category="beef-lamb" data-i18n="tab_beef_lamb">Bò &amp; Cừu Cao Cấp</button>
+            <button type="button" class="cat-tab" data-category="oxtail-pork" data-i18n="tab_oxtail_pork">Đuôi Bò &amp; Thịt Heo</button>
+            <button type="button" class="cat-tab" data-category="crab" data-i18n="tab_crab">Ghẹ Sốt Cay</button>
+            <button type="button" class="cat-tab" data-category="salad-bar" data-i18n="tab_salad">Quầy Salad Miễn Phí</button>
+            <button type="button" class="cat-tab" data-category="sides" data-i18n="tab_sides">Món Phụ</button>
+            <button type="button" class="cat-tab" data-category="drinks" data-i18n="tab_drinks">Đồ Uống</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="container menu-content" id="menuContainer">
+        <!-- Rendered dynamically by app.js so language switch & filtering are instant -->
+      </div>
+
+      <!-- Original Menu Pages Strip -->
+      <section class="original-pages-strip container" id="original-pages">
+        <div class="strip-header">
+          <div>
+            <p class="section-eyebrow" data-i18n="orig_eyebrow">PHIÊN BẢN MENU ẢNH GỐC</p>
+            <h3 class="strip-title" data-i18n="orig_title">Xem Trực Tiếp Từng Trang Menu Thiết Kế</h3>
+            <p class="strip-sub" data-i18n="orig_sub">Nhấn vào bất kỳ trang nào để phóng to và lật xem toàn bộ menu gốc của nhà hàng.</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="stripOpenAllBtn" data-i18n="orig_open_viewer">Mở Trình Xem Toàn Màn Hình</button>
+        </div>
+        <div class="pages-grid" id="originalPagesGrid"></div>
+      </section>
+    </section>
+  </main>
+
+  <!-- Floating Table Selection Drawer Trigger -->
+  <button type="button" class="floating-tray-btn hidden" id="trayToggleBtn" aria-label="Xem danh sách món đã chọn">
+    <span class="tray-count" id="trayCountBadge">0</span>
+    <span class="tray-label" data-i18n="tray_btn">Món đã chọn</span>
+    <span class="tray-total" id="trayTotalBadge">0đ</span>
+  </button>
+
+  <!-- Table Selection Drawer Modal -->
+  <aside class="tray-drawer" id="trayDrawer" aria-hidden="true" aria-labelledby="trayDrawerTitle">
+    <div class="tray-backdrop" id="trayBackdrop"></div>
+    <div class="tray-panel">
+      <div class="tray-header">
+        <div>
+          <h3 id="trayDrawerTitle" data-i18n="tray_title">Danh Sách Món Dự Kiến</h3>
+          <p class="tray-note" data-i18n="tray_sub">Ghi chú nhanh để gọi món tại bàn (chưa bao gồm VAT)</p>
+        </div>
+        <button type="button" class="icon-close" id="trayCloseBtn" aria-label="Đóng">✕</button>
+      </div>
+      <div class="tray-items" id="trayItemsList"></div>
+      <div class="tray-footer">
+        <div class="tray-summary-row">
+          <span data-i18n="tray_est_total">Tạm tính</span>
+          <strong id="trayPanelTotal">0đ</strong>
+        </div>
+        <p class="tray-vat-note" data-i18n="vat_short">Giá tại Yukmibonga chưa bao gồm thuế VAT.</p>
+        <div class="tray-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="trayClearBtn" data-i18n="tray_clear">Xóa hết</button>
+          <button type="button" class="btn btn-primary btn-sm" id="trayCopyBtn" data-i18n="tray_copy">Sao chép danh sách</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Original Menu Image Lightbox -->
+  <div class="lightbox" id="menuLightbox" aria-hidden="true" role="dialog" aria-label="Trình xem ảnh menu gốc">
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox-dialog">
+      <div class="lightbox-topbar">
+        <span class="lightbox-counter" id="lightboxCounter">1 / 12</span>
+        <span class="lightbox-caption" id="lightboxCaption">Cover</span>
+        <button type="button" class="icon-close" id="lightboxClose" aria-label="Đóng trình xem">✕</button>
+      </div>
+      <div class="lightbox-stage">
+        <button type="button" class="lightbox-nav prev" id="lightboxPrev" aria-label="Trang trước">‹</button>
+        <img id="lightboxImg" src="./assets/menu-pages/page-00-cover.jpg" alt="Menu Yukmibonga" />
+        <button type="button" class="lightbox-nav next" id="lightboxNext" aria-label="Trang tiếp theo">›</button>
+      </div>
+      <div class="lightbox-thumbs" id="lightboxThumbs"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-kr">육미본가</span>
+        <span class="brand-en">YUKMIBONGA · Premium Fresh Meat · Korea BBQ House</span>
+      </div>
+      <p class="footer-vat" data-i18n="vat_full">
+        Giá tại Yukmibonga chưa bao gồm thuế VAT. Rất mong quý khách thông cảm. Xin cảm ơn!
+      </p>
+      <p class="footer-vat-en">Prices do not include VAT. Thank you for your understanding!</p>
+      <div class="footer-links">
+        <a href="#top" data-i18n="back_top">Lên đầu trang ↑</a>
+        <a href="#menu" data-i18n="nav_menu">Xem Menu</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

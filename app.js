@@ -1,0 +1,1018 @@
+(() => {
+  "use strict";
+
+  const UI_TEXT = {
+    vi: {
+      nav_original: "Ảnh Menu Gốc",
+      nav_menu: "Xem Menu",
+      hero_desc:
+        "Tinh hoa thịt bò, sườn cừu & thịt heo ủ rượu vang chuẩn vị Hàn Quốc. Thưởng thức ngay quầy Salad & nước ngọt refill miễn phí khi gọi món thịt chính.",
+      hero_cta_menu: "Xem Menu Ngay",
+      hero_cta_pages: "Xem 12 Trang Menu Ảnh Gốc",
+      perk_1: "Thịt ủ rượu vang nhiệt độ thấp",
+      perk_2: "Quầy Salad 10 món & Soda Refill miễn phí",
+      perk_3: "Ghẹ sống sốt cay 500g mang về",
+      menu_eyebrow: "THỰC ĐƠN CHÍNH THỨC",
+      menu_title: "Menu Yukmibonga",
+      search_placeholder: "Tìm món ăn (VD: sườn bò, ba chỉ, mỳ lạnh...)",
+      tab_all: "Tất cả",
+      tab_beef_lamb: "Bò & Cừu Cao Cấp",
+      tab_oxtail_pork: "Đuôi Bò & Thịt Heo",
+      tab_crab: "Ghẹ Sốt Cay",
+      tab_salad: "Quầy Salad Miễn Phí",
+      tab_sides: "Món Phụ",
+      tab_drinks: "Đồ Uống",
+      orig_eyebrow: "PHIÊN BẢN MENU ẢNH GỐC",
+      orig_title: "Xem Trực Tiếp Từng Trang Menu Thiết Kế",
+      orig_sub: "Nhấn vào bất kỳ trang nào để phóng to và lật xem toàn bộ menu gốc của nhà hàng.",
+      orig_open_viewer: "Mở Trình Xem Toàn Màn Hình",
+      tray_btn: "Món đã chọn",
+      tray_title: "Danh Sách Món Dự Kiến",
+      tray_sub: "Ghi chú nhanh để gọi món tại bàn (chưa bao gồm VAT)",
+      tray_est_total: "Tạm tính",
+      tray_clear: "Xóa hết",
+      tray_copy: "Sao chép danh sách",
+      tray_copied: "Đã sao chép!",
+      vat_short: "Giá tại Yukmibonga chưa bao gồm thuế VAT.",
+      vat_full: "Giá tại Yukmibonga chưa bao gồm thuế VAT. Rất mong quý khách thông cảm. Xin cảm ơn!",
+      back_top: "Lên đầu trang ↑",
+      add_btn: "+ Chọn món",
+      sold_out: "Tạm hết",
+      empty_search: "Không tìm thấy món phù hợp. Thử từ khóa khác hoặc bấm \"Tất cả\".",
+      cat_beef_lamb: "Thịt Bò & Sườn Cừu Cao Cấp",
+      cat_beef_lamb_sub: "Tuyển chọn thịt bò & sườn cừu New Zealand ủ vang hoặc sốt bí truyền",
+      cat_oxtail_pork: "Đuôi Bò & Thịt Heo Nướng",
+      cat_oxtail_pork_sub: "Đuôi bò nướng lửa than & thịt heo ủ vang, sốt Gochujang",
+      cat_crab: "Đặc Sản Ghẹ Sống Sốt Cay",
+      cat_crab_sub: "Kẻ trộm cơm chính hiệu · Có phục vụ tại bàn & đóng hộp mang về",
+      cat_salad: "Cấu Trúc Quầy Salad Miễn Phí",
+      cat_salad_sub: "Miễn phí quầy salad khi gọi món thịt chính",
+      cat_soda: "Nước ngọt refill không giới hạn",
+      cat_soda_sub: "Miễn phí kèm bữa nướng tại nhà hàng",
+      cat_sides: "Món Phụ Hàn Quốc",
+      cat_sides_sub: "Mỳ lạnh, cơm trộn nồi đá & súp nóng dùng kèm thịt nướng",
+      cat_drinks: "Đồ Uống & Rượu Vang",
+      cat_drinks_sub: "Sangria đặc trưng, Soju Hàn Quốc, Bia & Sapporo Draft"
+    },
+    kr: {
+      nav_original: "원본 메뉴판",
+      nav_menu: "메뉴 보기",
+      hero_desc:
+        "저온 와인 숙성 소갈비살, 최고급 양갈비 프렌치랙과 한국식 양념 육류. 메인 고기 주문 시 샐러드바 및 무제한 탄산음료가 무료로 제공됩니다.",
+      hero_cta_menu: "메뉴 바로 보기",
+      hero_cta_pages: "원본 메뉴 12페이지 보기",
+      perk_1: "저온냉장 와인 숙성 프리미엄 고기",
+      perk_2: "샐러드바 10종 & 무제한 탄산음료 무료",
+      perk_3: "양념게장 500g 포장 판매",
+      menu_eyebrow: "OFFICIAL MENU",
+      menu_title: "육미본가 메뉴",
+      search_placeholder: "메뉴 검색 (예: 갈비살, 삼겹살, 냉면...)",
+      tab_all: "전체",
+      tab_beef_lamb: "소고기 & 양갈비",
+      tab_oxtail_pork: "소꼬리 & 돼지고기",
+      tab_crab: "양념게장",
+      tab_salad: "무료 샐러드바",
+      tab_sides: "사이드 메뉴",
+      tab_drinks: "주류 & 음료",
+      orig_eyebrow: "ORIGINAL MENU PAGES",
+      orig_title: "원본 메뉴판 이미지 보기",
+      orig_sub: "이미지를 클릭하면 전체 화면으로 크게 넘겨보실 수 있습니다.",
+      orig_open_viewer: "전체 화면으로 보기",
+      tray_btn: "선택한 메뉴",
+      tray_title: "테이블 주문 메모",
+      tray_sub: "직원에게 보여주기 편한 예상 주문 목록 (VAT 별도)",
+      tray_est_total: "예상 합계",
+      tray_clear: "전체 삭제",
+      tray_copy: "목록 복사",
+      tray_copied: "복사 완료!",
+      vat_short: "육미본가의 모든 가격은 VAT 별도입니다.",
+      vat_full: "Giá tại Yukmibonga chưa bao gồm thuế VAT. Rất mong quý khách thông cảm. Xin cảm ơn!",
+      back_top: "맨 위로 ↑",
+      add_btn: "+ 담기",
+      sold_out: "품절 (SOLD OUT)",
+      empty_search: "검색 결과가 없습니다. 다른 키워드를 입력하거나 '전체'를 눌러주세요.",
+      cat_beef_lamb: "프리미엄 소고기 & 양갈비",
+      cat_beef_lamb_sub: "와인 저온 숙성 소갈비살, 우삼겹 & 뉴질랜드산 프렌치랙",
+      cat_oxtail_pork: "소꼬리 & 돼지고기 구이",
+      cat_oxtail_pork_sub: "참숯 소꼬리 구이 & 와인 숙성 삼겹살·목살·항정살",
+      cat_crab: "특선 양념게장",
+      cat_crab_sub: "최고의 밥도둑! 추가 주문 및 500g 포장 가능",
+      cat_salad: "샐러드바 이용구성",
+      cat_salad_sub: "메인 고기 주문 시 샐러드바 무료이용",
+      cat_soda: "무제한 탄산음료",
+      cat_soda_sub: "메인 고기 주문 시 무료 리필 제공",
+      cat_sides: "사이드 메뉴 (Side Dishes)",
+      cat_sides_sub: "물냉면, 비빔냉면, 돌솥비빔밥 & 해물라면",
+      cat_drinks: "주류 & 음료 (Drinks)",
+      cat_drinks_sub: "시그니처 샹그리아, 한국 소주, 맥주 & 삿포로 생맥주"
+    },
+    en: {
+      nav_original: "Original Pages",
+      nav_menu: "View Menu",
+      hero_desc:
+        "Wine-aged beef cuts, New Zealand lamb French racks, and authentic Korean BBQ. Enjoy our Free Salad Bar & Free Soda Refills with any main meat order.",
+      hero_cta_menu: "View Menu Now",
+      hero_cta_pages: "View 12 Original Menu Pages",
+      perk_1: "Low-temperature wine-aged meats",
+      perk_2: "Free 10-item Salad Bar & Soda Refills",
+      perk_3: "Spicy Marinated Raw Crab takeout (500g)",
+      menu_eyebrow: "OFFICIAL MENU",
+      menu_title: "Yukmibonga Menu",
+      search_placeholder: "Search dishes (rib, pork, noodles...)",
+      tab_all: "All",
+      tab_beef_lamb: "Beef & Lamb",
+      tab_oxtail_pork: "Oxtail & Pork",
+      tab_crab: "Spicy Raw Crab",
+      tab_salad: "Free Salad Bar",
+      tab_sides: "Side Dishes",
+      tab_drinks: "Drinks",
+      orig_eyebrow: "ORIGINAL MENU DESIGN",
+      orig_title: "Browse Original Menu Pages",
+      orig_sub: "Click any page below to zoom in and flip through the full designer menu.",
+      orig_open_viewer: "Open Fullscreen Viewer",
+      tray_btn: "Selected",
+      tray_title: "Table Selection Note",
+      tray_sub: "Quick dish checklist for your table (prices exclude VAT)",
+      tray_est_total: "Estimated Total",
+      tray_clear: "Clear All",
+      tray_copy: "Copy List",
+      tray_copied: "Copied!",
+      vat_short: "Prices do not include VAT.",
+      vat_full: "Prices do not include VAT. Thank you for your understanding!",
+      back_top: "Back to Top ↑",
+      add_btn: "+ Add",
+      sold_out: "SOLD OUT",
+      empty_search: "No matching dishes found. Try another keyword or click \"All\".",
+      cat_beef_lamb: "Premium Beef & Lamb Cuts",
+      cat_beef_lamb_sub: "Low-temperature wine-aged beef & prime New Zealand lamb racks",
+      cat_oxtail_pork: "Oxtail & Pork BBQ",
+      cat_oxtail_pork_sub: "Flame-grilled oxtail & wine-marinated or Gochujang pork cuts",
+      cat_crab: "Spicy Marinated Raw Crab",
+      cat_crab_sub: "The Ultimate Rice Thief · Dine-in add-on & 500g takeout box",
+      cat_salad: "Free Salad Bar",
+      cat_salad_sub: "Free Salad Bar with any main meat order",
+      cat_soda: "Free Soda Refills",
+      cat_soda_sub: "Unlimited fountain soda refills with your BBQ",
+      cat_sides: "Side Dishes",
+      cat_sides_sub: "Cold buckwheat noodles, stone pot bibimbap & spicy ramen",
+      cat_drinks: "Drinks / Soft Drinks",
+      cat_drinks_sub: "Signature Sangria, Korean Soju, Beer & Sapporo Draft"
+    }
+  };
+
+  const MEATS = [
+    {
+      id: "wine-beef-rib",
+      category: "beef-lamb",
+      image: "./assets/dishes/wine-beef-rib.jpg",
+      badge: "PREMIUM",
+      soldOut: false,
+      price: 360000,
+      priceLabel: "360,000đ",
+      weight: "(180g)",
+      kr: "와인숙성 프리미엄 소갈비살",
+      vi: "Dẻ Sườn Bò Cao Cấp Ủ Rượu Vang",
+      en: "Premium Wine-Aged Beef Rib Meat",
+      desc: {
+        vi: "Sườn bò được ủ rượu vang ở nhiệt độ thấp, giữ trọn hương vị tự nhiên và lớp vân mỡ tươi ngon, thượng hạng.",
+        kr: "소갈비에 와인으로 저온냉장 숙성하여 본연의 맛을 느끼면서 신선한 마블링을 맛볼 수 있습니다.",
+        en: "You can enjoy the natural flavor and fresh marbling of our beef short ribs, which are low-temperature refrigerated and aged with wine."
+      }
+    },
+    {
+      id: "garlic-soy-beef-rib",
+      category: "beef-lamb",
+      image: "./assets/dishes/garlic-soy-beef-rib.jpg",
+      badge: null,
+      soldOut: false,
+      price: 380000,
+      priceLabel: "380,000đ",
+      weight: "(180g)",
+      kr: "마늘듬뿍 간장양념 소갈비살",
+      vi: "Dẻ Sườn Bò Ướp Sốt Tương Tỏi",
+      en: "Garlic Soy-Marinated Beef Rib Fingers",
+      desc: {
+        vi: "Chuẩn vị nướng Hàn Quốc! Sườn bò rút xương cao cấp ủ tỏi cùng nước sốt tương trái cây bí truyền.",
+        kr: "진한 간장과 야채 과일로 비법소스를 만들어 마늘과 함께 숙성시킨 프리미엄 오리지널 한국의 양념 소갈비살을 느껴보세요.",
+        en: "Taste the authentic Korean BBQ! Premium beef short ribs aged with garlic and our secret fruit-infused soy sauce."
+      }
+    },
+    {
+      id: "beef-short-plate",
+      category: "beef-lamb",
+      image: "./assets/dishes/beef-short-plate.jpg",
+      badge: null,
+      soldOut: false,
+      price: 240000,
+      priceLabel: "240,000đ",
+      weight: "(180g)",
+      kr: "우삼겹",
+      vi: "Ba chỉ bò thái mỏng",
+      en: "Beef Short Plate",
+      desc: {
+        vi: "Ba chỉ bò Mỹ ủ vang, giữ trọn hương vị tự nhiên và mang lại độ mềm mại tuyệt hảo.",
+        kr: "미국산 우삼겹살을 와인에 숙성시켜 본연의 맛은 살리고 육질은 더욱더 부드럽게 숙성한 우삼겹살 입니다.",
+        en: "Wine-aged US beef short plate, specially marinated to enhance its natural flavor and ultimate tenderness."
+      }
+    },
+    {
+      id: "lamb-french-rack",
+      category: "beef-lamb",
+      image: "./assets/dishes/lamb-french-rack.jpg",
+      badge: "PREMIUM",
+      soldOut: false,
+      price: 480000,
+      priceLabel: "480,000đ",
+      weight: "(200g)",
+      kr: "최고급 양갈비 프렌치랙",
+      vi: "Sườn Cừu Cắt Pháp Thượng Hạng",
+      en: "Premium Lamb French Racks",
+      desc: {
+        vi: "Sườn cừu cắt Pháp New Zealand là phần thịt cao cấp được cắt từ xương sườn số 5 đến số 12 của phần thăn lưng. Đây được coi là phần ngon nhất của sườn cừu, nổi tiếng với độ mềm mại tuyệt hảo và kết cấu như tan trong miệng.",
+        kr: "뉴질랜드산 프렌치랙은 양의 등 부위에서 갈비뼈 5번부터 12번까지의 최고급 부위로서 연하고 부드러운 식감으로 양갈비중의 최고급 부위입니다.",
+        en: "Premium New Zealand lamb French racks are sourced from the 5th to 12th ribs of the loin. Widely considered the finest cut of lamb, celebrated for its exceptional tenderness and melt-in-your-mouth texture."
+      }
+    },
+    {
+      id: "oxtail-garlic",
+      category: "oxtail-pork",
+      image: "./assets/dishes/oxtail-garlic.jpg",
+      badge: null,
+      soldOut: false,
+      price: 370000,
+      priceLabel: "370,000đ",
+      weight: "(180g)",
+      kr: "마늘간장 소꼬리",
+      vi: "Đuôi bò nướng sốt tương tỏi",
+      en: "Garlic Soy Sauce Grilled Oxtail",
+      desc: {
+        vi: "Món đuôi bò giàu dinh dưỡng được nướng xém cạnh, thấm đượm nước sốt tương tỏi đặc chế, mang lại hương vị thơm ngon, đậm đà khó quên.",
+        kr: "영양가 풍부한 소꼬리를 노릇하게 구워 특제 마늘간장 소스를 입힌 깊고 진한 풍미의 요리입니다.",
+        en: "Tender ox tail grilled to perfection and tossed in a savory garlic soy sauce. A delightful balance of sweet, salty, and rich flavors."
+      }
+    },
+    {
+      id: "oxtail-wine",
+      category: "oxtail-pork",
+      image: "./assets/dishes/oxtail-wine.jpg",
+      badge: "SOLD OUT",
+      soldOut: true,
+      price: 350000,
+      priceLabel: "350,000đ",
+      weight: "(180g)",
+      kr: "와인숙성 소꼬리",
+      vi: "Đuôi bò sốt rượu vang nướng",
+      en: "Wine-Marinated Grilled Oxtail",
+      desc: {
+        vi: "Món ăn thượng hạng từ đuôi bò giàu collagen, được nướng trực tiếp trên lửa than, hòa quyện cùng hương thơm khói đặc trưng và vị ngọt tự nhiên.",
+        kr: "콜라겐이 풍부한 소꼬리를 와인에 숙성하여 숯불에 직화로 구워낸 프리미엄 요리입니다. (품절)",
+        en: "A premium delicacy featuring deeply flavorful, collagen-rich ox tail, grilled over an open flame for a smoky finish."
+      }
+    },
+    {
+      id: "pork-belly-wine",
+      category: "oxtail-pork",
+      image: "./assets/dishes/pork-belly-wine.jpg",
+      badge: null,
+      soldOut: false,
+      price: 220000,
+      priceLabel: "220,000đ",
+      weight: "(180g)",
+      kr: "와인숙성 삼겹살",
+      vi: "Thịt Ba Chỉ Heo Ủ Vang",
+      en: "Wine-Aged Pork Belly",
+      desc: {
+        vi: "Cảm nhận vị ngon chiều sâu của thịt ba chỉ ủ vang: thớ thịt mềm mại vị thanh nhẹ nhưng đậm đà khó cưỡng.",
+        kr: "와인으로 부드러운 육질을 살려 담백하고 감칠맛을 더한 고기의 깊은 맛을 느껴보세요.",
+        en: "Experience the deep savory flavor of tender pork belly meticulously aged in wine for a clean and rich taste."
+      }
+    },
+    {
+      id: "pork-belly-gochujang",
+      category: "oxtail-pork",
+      image: "./assets/dishes/pork-belly-gochujang.jpg",
+      badge: null,
+      soldOut: false,
+      price: 220000,
+      priceLabel: "220,000đ",
+      weight: "(150g)",
+      kr: "고추장 양념 삼겹살",
+      vi: "Ba chỉ nướng sốt Gochujang",
+      en: "Gochujang Pork Belly",
+      desc: {
+        vi: "Thịt ba chỉ heo kiểu Hàn Quốc được ướp và ủ trong sốt Gochujang vị cay ngọt đậm đà.",
+        kr: "고추장의 매콤달콤한 소스를 재워 숙성시킨 한국식 고추장 삼겹살.",
+        en: "Korean-style pork belly marinated and aged in a spicy and sweet Gochujang sauce."
+      }
+    },
+    {
+      id: "pork-neck-wine",
+      category: "oxtail-pork",
+      image: "./assets/dishes/pork-neck-wine.jpg",
+      badge: null,
+      soldOut: false,
+      price: 220000,
+      priceLabel: "220,000đ",
+      weight: "(180g)",
+      kr: "와인숙성 목살",
+      vi: "Nạc Vai Heo Ủ Vang",
+      en: "Wine-Marinated Pork Neck",
+      desc: {
+        vi: "Tạm biệt mùi tanh! Khám phá vị mềm mọng nước và hương thơm đậm đà đặc trưng từ nạc vai heo ủ rượu vang cao cấp.",
+        kr: "잡내 없이 깔끔하게! 와인이 선사하는 최고의 부드러움과 육즙 가득한 깊은 풍미를 경험해 보세요.",
+        en: "Say goodbye to gamey odors! Experience ultimate tenderness and rich, juicy flavor infused with fine wine."
+      }
+    },
+    {
+      id: "pork-jowl-wine",
+      category: "oxtail-pork",
+      image: "./assets/dishes/pork-jowl-wine.jpg",
+      badge: null,
+      soldOut: false,
+      price: 220000,
+      priceLabel: "220,000đ",
+      weight: "(150g)",
+      kr: "와인숙성 항정살",
+      vi: "Nạc Nọng Heo Ủ Vang",
+      en: "Wine-Marinated Pork Jowl",
+      desc: {
+        vi: "Khám phá sự kết hợp hoàn hảo giữa vị béo ngậy thơm ngon và độ giòn sần sật đặc trưng được ủ mềm tinh tế với rượu vang. Đặt ngay cho bữa tiệc nướng của bạn!",
+        kr: "기름지고 쫀득한 육질 와사비에 찍어 드시면 더욱더 풍미가 느껴집니다.",
+        en: "Experience the ultimate pairing of rich, savory flavor and a uniquely crunchy texture, beautifully enhanced with fine wine. Add it to your grill now!"
+      }
+    }
+  ];
+
+  const CRAB = {
+    id: "spicy-raw-crab",
+    image: "./assets/dishes/spicy-raw-crab.jpg",
+    kr: "양념게장",
+    vi: "Ghẹ Sống Sốt Cay Kiểu Hàn",
+    en: "Spicy marinated raw crab",
+    desc: {
+      vi: "Kẻ trộm cơm chính hiệu! Ghẹ sống sốt cay gây nghiện.",
+      kr: "최고의 밥도둑! 중독성 강한 매콤한 양념게장.",
+      en: "The Ultimate Rice Thief! Highly Addictive Spicy Raw Crab."
+    },
+    tiers: [
+      {
+        id: "crab-addon",
+        price: 100000,
+        priceLabel: "100,000đ",
+        label: {
+          vi: "Khi gọi thêm món",
+          kr: "추가 주문 시",
+          en: "For Additional Orders"
+        }
+      },
+      {
+        id: "crab-takeout",
+        price: 350000,
+        priceLabel: "350,000đ (500g)",
+        label: {
+          vi: "Ghẹ ngâm sốt cay có bán mang về",
+          kr: "양념게장 포장 / 테이크아웃 판매 (500g)",
+          en: "Available for takeout / to-go"
+        }
+      }
+    ]
+  };
+
+  const SALAD_BAR = [
+    { image: "./assets/dishes/salad-corn-pizza.jpg", vi: "Pizza Bắp Phô Mai", kr: "콘치즈피자", en: "Corn Cheese Pizza" },
+    { image: "./assets/dishes/salad-chicken.jpg", vi: "Gà Rán", kr: "치킨", en: "Chicken" },
+    { image: "./assets/dishes/salad-japchae.jpg", vi: "Miến Trộn Hàn Quốc", kr: "잡채", en: "Japchae" },
+    { image: "./assets/dishes/salad-cajun.jpg", vi: "Salad Gà Cajun", kr: "케이준 샐러드", en: "Cajun Chicken Salad" },
+    { image: "./assets/dishes/salad-fruit.jpg", vi: "Trái Cây", kr: "열대과일", en: "Fruit" },
+    { image: "./assets/dishes/salad-kimchi-stew.jpg", vi: "Canh Kim Chi", kr: "김치찌개", en: "Kimchi Stew" },
+    { image: "./assets/dishes/salad-soybean-stew.jpg", vi: "Canh Tương Đậu", kr: "된장찌개", en: "Soybean Paste Stew" },
+    {
+      image: "./assets/dishes/salad-steamed-egg.jpg",
+      vi: "Trứng Hấp Hàn Quốc",
+      kr: "계란찜",
+      en: "Korean Steamed Egg",
+      note: {
+        vi: "Phục vụ 1 lần cho mỗi bàn",
+        kr: "고기 주문 시 제공 (테이블당 1회)",
+        en: "One serving per table"
+      }
+    },
+    { image: "./assets/dishes/salad-kimchi-rice.jpg", vi: "Cơm Chiên Kim Chi", kr: "김치볶음밥", en: "Kimchi Fried Rice" },
+    { image: "./assets/dishes/salad-egg-rice.jpg", vi: "Cơm Chiên Trứng", kr: "계란볶음밥", en: "Egg Fried Rice" }
+  ];
+
+  const SIDES = [
+    { id: "side-mul-naengmyeon", image: "./assets/dishes/side-mul-naengmyeon.jpg", kr: "물냉면", vi: "Mỳ Lạnh Nước", en: "Cold Buckwheat Noodles", price: 100000, priceLabel: "100,000đ" },
+    { id: "side-bibim-naengmyeon", image: "./assets/dishes/side-bibim-naengmyeon.jpg", kr: "비빔냉면", vi: "Mỳ Lạnh Trộn Cay", en: "Spicy Cold Buckwheat Noodles", price: 100000, priceLabel: "100,000đ" },
+    { id: "side-bulgogi-bibimbap", image: "./assets/dishes/side-bulgogi-bibimbap.jpg", kr: "돌솥 불고기 비빔밥", vi: "Cơm Trộn Bulgogi Nồi Đá", en: "Hot Stone Pot Bulgogi Bibimbap", price: 100000, priceLabel: "100,000đ" },
+    { id: "side-kimchi-noodles", image: "./assets/dishes/side-kimchi-noodles.jpg", kr: "김치말이 국수", vi: "Mỳ Nước Kimchi Lạnh", en: "Cold Noodles in Kimchi Broth", price: 100000, priceLabel: "100,000đ" },
+    { id: "side-nurungji", image: "./assets/dishes/side-nurungji.jpg", kr: "누룽지", vi: "Súp Cơm Cháy", en: "Scorched Rice Soup", price: 60000, priceLabel: "60,000đ" },
+    { id: "side-seafood-ramen", image: "./assets/dishes/side-seafood-ramen.jpg", kr: "해물라면", vi: "Mì hải sản chua cay", en: "Spicy seafood ramen", price: 130000, priceLabel: "130,000đ" },
+    { id: "side-flying-fish-roe", image: "./assets/dishes/side-flying-fish-roe.jpg", kr: "돌솥 날치 알밥", vi: "Cơm Trộn Trứng Cá Chuồn Nồi Đá", en: "Hot Stone Pot Rice with Flying Fish Roe", price: 100000, priceLabel: "100,000đ" }
+  ];
+
+  const DRINKS = [
+    { id: "drink-sangria-pitcher", image: "./assets/dishes/drink-sangria-pitcher.jpg", vi: "Rượu vang Signature · Sangria Đặc Trưng", kr: "시그니처 샹그리아 (1.3L)", en: "Signature Sangria (Pitcher 1.3L)", sub: "Bình 1.3L", price: 120000, priceLabel: "120,000đ" },
+    { id: "drink-sangria-glass", image: "./assets/dishes/drink-sangria-glass.jpg", vi: "Một Ly Sangria", kr: "샹그리아 1잔", en: "A Glass of Sangria", sub: "A Glass of Sangria", price: 60000, priceLabel: "60,000đ" },
+    { id: "drink-soju", image: "./assets/dishes/drink-soju.jpg", vi: "Korean Soju", kr: "한국 소주", en: "Korean Soju", sub: "한국의 소주", price: 120000, priceLabel: "120,000đ" },
+    { id: "drink-beer", image: "./assets/dishes/drink-beer.jpg", vi: "Beer", kr: "맥주", en: "Beer", sub: "Bia Việt Nam", price: 30000, priceLabel: "30,000đ" },
+    { id: "drink-sapporo", image: "./assets/dishes/drink-sapporo.jpg", vi: "Sapporo Draft", kr: "삿포로 생맥주", en: "Sapporo Draft", sub: "Draft Beer", price: 50000, priceLabel: "50,000đ" }
+  ];
+
+  const ORIGINAL_PAGES = [
+    { src: "./assets/menu-pages/page-00-cover.jpg", label: "01 · Bìa Menu (Cover)" },
+    { src: "./assets/menu-pages/page-01-salad-bar.jpg", label: "02 · Quầy Salad Miễn Phí" },
+    { src: "./assets/menu-pages/page-02-wine-beef-rib.jpg", label: "03 · Dẻ Sườn Bò Ủ Vang" },
+    { src: "./assets/menu-pages/page-03-garlic-soy-rib.jpg", label: "04 · Dẻ Sườn Bò Sốt Tương Tỏi" },
+    { src: "./assets/menu-pages/page-04-beef-short-plate.jpg", label: "05 · Ba Chỉ Bò Thái Mỏng" },
+    { src: "./assets/menu-pages/page-05-lamb-french-rack.jpg", label: "06 · Sườn Cừu Cắt Pháp" },
+    { src: "./assets/menu-pages/page-06-oxtail.jpg", label: "07 · Đuôi Bò Nướng" },
+    { src: "./assets/menu-pages/page-07-pork-belly.jpg", label: "08 · Ba Chỉ Heo" },
+    { src: "./assets/menu-pages/page-08-pork-neck-jowl.jpg", label: "09 · Nạc Vai & Nạc Nọng" },
+    { src: "./assets/menu-pages/page-09-spicy-raw-crab.jpg", label: "10 · Ghẹ Sống Sốt Cay" },
+    { src: "./assets/menu-pages/page-10-side-dishes.jpg", label: "11 · Món Phụ (Side Dishes)" },
+    { src: "./assets/menu-pages/page-11-drinks.jpg", label: "12 · Đồ Uống (Drinks)" }
+  ];
+
+  // State
+  let currentLang = "vi";
+  let activeCategory = "all";
+  let searchQuery = "";
+  let lightboxIndex = 0;
+  const tray = new Map(); // id -> { id, name, price, priceLabel, qty }
+
+  // DOM refs
+  const menuContainer = document.getElementById("menuContainer");
+  const searchInput = document.getElementById("menuSearchInput");
+  const originalPagesGrid = document.getElementById("originalPagesGrid");
+  const trayToggleBtn = document.getElementById("trayToggleBtn");
+  const trayCountBadge = document.getElementById("trayCountBadge");
+  const trayTotalBadge = document.getElementById("trayTotalBadge");
+  const trayDrawer = document.getElementById("trayDrawer");
+  const trayItemsList = document.getElementById("trayItemsList");
+  const trayPanelTotal = document.getElementById("trayPanelTotal");
+  const trayCopyBtn = document.getElementById("trayCopyBtn");
+
+  const lightbox = document.getElementById("menuLightbox");
+  const lightboxImg = document.getElementById("lightboxImg");
+  const lightboxCounter = document.getElementById("lightboxCounter");
+  const lightboxCaption = document.getElementById("lightboxCaption");
+  const lightboxThumbs = document.getElementById("lightboxThumbs");
+
+  const formatVnd = (n) => n.toLocaleString("en-US") + "đ";
+  const t = (key) => (UI_TEXT[currentLang] && UI_TEXT[currentLang][key]) || UI_TEXT.vi[key] || key;
+
+  function dishName(item) {
+    if (currentLang === "kr") return item.kr;
+    if (currentLang === "en") return item.en;
+    return item.vi;
+  }
+
+  function dishSecondary(item) {
+    if (currentLang === "kr") return item.vi;
+    return item.kr;
+  }
+
+  function matchesSearch(fields) {
+    if (!searchQuery.trim()) return true;
+    const q = searchQuery.trim().toLowerCase();
+    return fields.some((f) => (f || "").toLowerCase().includes(q));
+  }
+
+  function applyStaticI18n() {
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      el.textContent = t(key);
+    });
+    if (searchInput) {
+      searchInput.placeholder = t("search_placeholder");
+    }
+  }
+
+  function renderMeatGroup(catId, titleKey, krTitle, subKey, items) {
+    const filtered = items.filter((item) =>
+      matchesSearch([item.vi, item.kr, item.en, item.desc.vi, item.desc.en, item.desc.kr])
+    );
+    if (!filtered.length) return "";
+
+    const cardsHtml = filtered
+      .map((item) => {
+        const badgeHtml = item.soldOut
+          ? `<span class="dish-badge dish-badge-soldout">SOLD OUT</span>`
+          : item.badge
+          ? `<span class="dish-badge dish-badge-premium">${item.badge}</span>`
+          : "";
+
+        return `
+          <article class="dish-card ${item.soldOut ? "is-sold-out" : ""}">
+            <div class="dish-media">
+              <img src="${item.image}" alt="${item.vi}" loading="lazy" />
+              ${badgeHtml}
+            </div>
+            <div class="dish-body">
+              <div class="dish-kr">${dishSecondary(item)}</div>
+              <h4 class="dish-title">${dishName(item)}</h4>
+              <p class="dish-desc">${item.desc[currentLang]}</p>
+              <div class="dish-footer">
+                <div class="dish-price-wrap">
+                  <span class="dish-price">${item.priceLabel}</span>
+                  <span class="dish-weight">${item.weight}</span>
+                </div>
+                <button
+                  type="button"
+                  class="btn-add"
+                  data-add-id="${item.id}"
+                  data-add-name="${escapeAttr(dishName(item) + " " + item.weight)}"
+                  data-add-price="${item.price}"
+                  ${item.soldOut ? "disabled" : ""}
+                >
+                  ${item.soldOut ? t("sold_out") : t("add_btn")}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+
+    return `
+      <section class="menu-group" id="${catId}">
+        <div class="menu-group-header">
+          <div>
+            <h3 class="menu-group-title">${t(titleKey)} <span class="menu-group-kr">${krTitle}</span></h3>
+            <p class="menu-group-sub">${t(subKey)}</p>
+          </div>
+        </div>
+        <div class="meat-grid">${cardsHtml}</div>
+      </section>
+    `;
+  }
+
+  function renderCrabSection() {
+    if (
+      !matchesSearch([
+        CRAB.vi,
+        CRAB.kr,
+        CRAB.en,
+        CRAB.desc.vi,
+        CRAB.desc.en,
+        CRAB.desc.kr
+      ])
+    ) {
+      return "";
+    }
+
+    const tiersHtml = CRAB.tiers
+      .map(
+        (tier) => `
+        <div class="crab-tier">
+          <div class="crab-tier-info">
+            <strong>${tier.priceLabel}</strong>
+            <span>${tier.label[currentLang]}</span>
+          </div>
+          <button
+            type="button"
+            class="btn-add"
+            data-add-id="${tier.id}"
+            data-add-name="${escapeAttr(dishName(CRAB) + " — " + tier.label[currentLang])}"
+            data-add-price="${tier.price}"
+          >
+            ${t("add_btn")}
+          </button>
+        </div>
+      `
+      )
+      .join("");
+
+    return `
+      <section class="menu-group" id="cat-crab">
+        <div class="menu-group-header">
+          <div>
+            <h3 class="menu-group-title">${t("cat_crab")} <span class="menu-group-kr">${CRAB.kr}</span></h3>
+            <p class="menu-group-sub">${t("cat_crab_sub")}</p>
+          </div>
+        </div>
+        <div class="crab-spotlight">
+          <div class="crab-media">
+            <img src="${CRAB.image}" alt="${CRAB.vi}" loading="lazy" />
+            <span class="crab-stamp">양념게장</span>
+          </div>
+          <div class="crab-body">
+            <div>
+              <div class="dish-kr">${dishSecondary(CRAB)} · ${CRAB.en}</div>
+              <h4 class="dish-title">${dishName(CRAB)}</h4>
+              <p class="dish-desc" style="margin-bottom:0">${CRAB.desc[currentLang]}</p>
+            </div>
+            <div class="crab-tiers">${tiersHtml}</div>
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
+  function renderSaladSection() {
+    const filtered = SALAD_BAR.filter((item) => matchesSearch([item.vi, item.kr, item.en]));
+    if (!filtered.length) return "";
+
+    const itemsHtml = filtered
+      .map(
+        (item) => `
+        <div class="salad-item">
+          <div class="salad-thumb">
+            <img src="${item.image}" alt="${item.vi}" loading="lazy" />
+          </div>
+          <h4>${dishName(item)}</h4>
+          <div class="salad-kr">${dishSecondary(item)}</div>
+          ${item.note ? `<div class="salad-note">${item.note[currentLang]}</div>` : ""}
+        </div>
+      `
+      )
+      .join("");
+
+    return `
+      <section class="menu-group" id="cat-salad-bar">
+        <div class="salad-banner">
+          <div class="salad-banner-head">
+            <div>
+              <h3 class="menu-group-title">${t("cat_salad")} <span class="menu-group-kr">샐러드바 이용구성</span></h3>
+              <p class="menu-group-sub">${t("cat_salad_sub")}</p>
+            </div>
+            <span class="free-pill">FREE SALAD BAR</span>
+          </div>
+          <div class="salad-grid">${itemsHtml}</div>
+          <div class="soda-refill-bar">
+            <div class="soda-text">
+              <strong>${t("cat_soda")} · 무제한 탄산음료</strong>
+              <span>${t("cat_soda_sub")}</span>
+            </div>
+            <span class="free-pill">FREE REFILL</span>
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
+  function renderSidesSection() {
+    const filtered = SIDES.filter((item) => matchesSearch([item.vi, item.kr, item.en]));
+    if (!filtered.length) return "";
+
+    const rowsHtml = filtered
+      .map(
+        (item) => `
+        <div class="side-row">
+          <div class="side-thumb">
+            <img src="${item.image}" alt="${item.vi}" loading="lazy" />
+          </div>
+          <div class="side-info">
+            <div class="dish-kr">${dishSecondary(item)}</div>
+            <h4>${dishName(item)}</h4>
+            <div class="side-sub">${currentLang === "en" ? item.vi : item.en}</div>
+          </div>
+          <div class="side-action">
+            <span class="side-price">${item.priceLabel}</span>
+            <button
+              type="button"
+              class="btn-add"
+              data-add-id="${item.id}"
+              data-add-name="${escapeAttr(dishName(item))}"
+              data-add-price="${item.price}"
+            >
+              ${t("add_btn")}
+            </button>
+          </div>
+        </div>
+      `
+      )
+      .join("");
+
+    return `
+      <section class="menu-group" id="cat-sides">
+        <div class="menu-group-header">
+          <div>
+            <h3 class="menu-group-title">${t("cat_sides")} <span class="menu-group-kr">사이드 메뉴</span></h3>
+            <p class="menu-group-sub">${t("cat_sides_sub")}</p>
+          </div>
+        </div>
+        <div class="sides-grid">${rowsHtml}</div>
+      </section>
+    `;
+  }
+
+  function renderDrinksSection() {
+    const filtered = DRINKS.filter((item) => matchesSearch([item.vi, item.kr, item.en, item.sub]));
+    if (!filtered.length) return "";
+
+    const cardsHtml = filtered
+      .map(
+        (item) => `
+        <article class="drink-card">
+          <div class="drink-thumb">
+            <img src="${item.image}" alt="${item.vi}" loading="lazy" />
+          </div>
+          <h4>${dishName(item)}</h4>
+          <div class="drink-sub">${item.sub}</div>
+          <div class="drink-price">${item.priceLabel}</div>
+          <button
+            type="button"
+            class="btn-add"
+            data-add-id="${item.id}"
+            data-add-name="${escapeAttr(dishName(item))}"
+            data-add-price="${item.price}"
+          >
+            ${t("add_btn")}
+          </button>
+        </article>
+      `
+      )
+      .join("");
+
+    return `
+      <section class="menu-group" id="cat-drinks">
+        <div class="menu-group-header">
+          <div>
+            <h3 class="menu-group-title">${t("cat_drinks")} <span class="menu-group-kr">음료 &amp; 주류</span></h3>
+            <p class="menu-group-sub">${t("cat_drinks_sub")}</p>
+          </div>
+        </div>
+        <div class="drinks-grid">${cardsHtml}</div>
+      </section>
+    `;
+  }
+
+  function renderMenu() {
+    const sections = [];
+
+    if (activeCategory === "all" || activeCategory === "beef-lamb") {
+      sections.push(
+        renderMeatGroup(
+          "cat-beef-lamb",
+          "cat_beef_lamb",
+          "소고기 & 양갈비",
+          "cat_beef_lamb_sub",
+          MEATS.filter((m) => m.category === "beef-lamb")
+        )
+      );
+    }
+
+    if (activeCategory === "all" || activeCategory === "oxtail-pork") {
+      sections.push(
+        renderMeatGroup(
+          "cat-oxtail-pork",
+          "cat_oxtail_pork",
+          "소꼬리 & 돼지고기",
+          "cat_oxtail_pork_sub",
+          MEATS.filter((m) => m.category === "oxtail-pork")
+        )
+      );
+    }
+
+    if (activeCategory === "all" || activeCategory === "crab") {
+      sections.push(renderCrabSection());
+    }
+
+    if (activeCategory === "all" || activeCategory === "salad-bar") {
+      sections.push(renderSaladSection());
+    }
+
+    if (activeCategory === "all" || activeCategory === "sides") {
+      sections.push(renderSidesSection());
+    }
+
+    if (activeCategory === "all" || activeCategory === "drinks") {
+      sections.push(renderDrinksSection());
+    }
+
+    const html = sections.filter(Boolean).join("");
+    menuContainer.innerHTML = html || `<div class="empty-state">${t("empty_search")}</div>`;
+  }
+
+  function renderOriginalPagesStrip() {
+    originalPagesGrid.innerHTML = ORIGINAL_PAGES.map(
+      (page, idx) => `
+      <button type="button" class="page-thumb-btn" data-page-idx="${idx}">
+        <img src="${page.src}" alt="${page.label}" loading="lazy" />
+        <span class="page-thumb-label">${page.label}</span>
+      </button>
+    `
+    ).join("");
+
+    lightboxThumbs.innerHTML = ORIGINAL_PAGES.map(
+      (page, idx) => `
+      <button type="button" class="lightbox-thumb" data-lb-idx="${idx}" aria-label="${page.label}">
+        <img src="${page.src}" alt="${page.label}" />
+      </button>
+    `
+    ).join("");
+  }
+
+  function openLightbox(idx = 0) {
+    lightboxIndex = (idx + ORIGINAL_PAGES.length) % ORIGINAL_PAGES.length;
+    updateLightbox();
+    lightbox.classList.add("open");
+    lightbox.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove("open");
+    lightbox.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  function updateLightbox() {
+    const page = ORIGINAL_PAGES[lightboxIndex];
+    lightboxImg.src = page.src;
+    lightboxImg.alt = page.label;
+    lightboxCounter.textContent = `${lightboxIndex + 1} / ${ORIGINAL_PAGES.length}`;
+    lightboxCaption.textContent = page.label;
+    lightboxThumbs.querySelectorAll(".lightbox-thumb").forEach((el, i) => {
+      el.classList.toggle("active", i === lightboxIndex);
+      if (i === lightboxIndex) {
+        el.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      }
+    });
+  }
+
+  function renderTray() {
+    let totalCount = 0;
+    let totalPrice = 0;
+    tray.forEach((entry) => {
+      totalCount += entry.qty;
+      totalPrice += entry.price * entry.qty;
+    });
+
+    trayCountBadge.textContent = String(totalCount);
+    trayTotalBadge.textContent = formatVnd(totalPrice);
+    trayPanelTotal.textContent = formatVnd(totalPrice);
+    trayToggleBtn.classList.toggle("hidden", totalCount === 0);
+
+    if (totalCount === 0) {
+      trayItemsList.innerHTML = `<div class="empty-state">${t("tray_sub")}</div>`;
+      return;
+    }
+
+    trayItemsList.innerHTML = Array.from(tray.values())
+      .map(
+        (entry) => `
+      <div class="tray-item-row">
+        <div>
+          <div class="tray-item-name">${entry.name}</div>
+          <div class="tray-item-price">${formatVnd(entry.price)} × ${entry.qty}</div>
+        </div>
+        <div class="tray-qty">
+          <button type="button" class="qty-btn" data-qty-delta="-1" data-qty-id="${entry.id}">−</button>
+          <span>${entry.qty}</span>
+          <button type="button" class="qty-btn" data-qty-delta="1" data-qty-id="${entry.id}">+</button>
+        </div>
+      </div>
+    `
+      )
+      .join("");
+  }
+
+  function addToTray(id, name, price) {
+    const existing = tray.get(id);
+    if (existing) {
+      existing.qty += 1;
+    } else {
+      tray.set(id, { id, name, price: Number(price), qty: 1 });
+    }
+    renderTray();
+  }
+
+  function openTray() {
+    trayDrawer.classList.add("open");
+    trayDrawer.setAttribute("aria-hidden", "false");
+  }
+
+  function closeTray() {
+    trayDrawer.classList.remove("open");
+    trayDrawer.setAttribute("aria-hidden", "true");
+  }
+
+  function escapeAttr(str) {
+    return String(str).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+  }
+
+  // Event listeners
+  document.querySelectorAll(".lang-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      currentLang = btn.dataset.lang;
+      document.querySelectorAll(".lang-btn").forEach((b) => b.classList.toggle("active", b === btn));
+      applyStaticI18n();
+      renderMenu();
+    });
+  });
+
+  document.querySelectorAll(".cat-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      activeCategory = tab.dataset.category;
+      document.querySelectorAll(".cat-tab").forEach((b) => b.classList.toggle("active", b === tab));
+      renderMenu();
+      const menuEl = document.getElementById("menu");
+      if (menuEl) {
+        const y = menuEl.getBoundingClientRect().top + window.scrollY - 68;
+        if (window.scrollY > y) {
+          window.scrollTo({ top: y, behavior: "smooth" });
+        }
+      }
+    });
+  });
+
+  searchInput.addEventListener("input", (e) => {
+    searchQuery = e.target.value;
+    renderMenu();
+  });
+
+  menuContainer.addEventListener("click", (e) => {
+    const addBtn = e.target.closest("[data-add-id]");
+    if (!addBtn || addBtn.disabled) return;
+    addToTray(addBtn.dataset.addId, addBtn.dataset.addName, addBtn.dataset.addPrice);
+  });
+
+  originalPagesGrid.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-page-idx]");
+    if (!btn) return;
+    openLightbox(Number(btn.dataset.pageIdx));
+  });
+
+  lightboxThumbs.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-lb-idx]");
+    if (!btn) return;
+    lightboxIndex = Number(btn.dataset.lbIdx);
+    updateLightbox();
+  });
+
+  document.getElementById("openOriginalMenuBtn").addEventListener("click", () => openLightbox(0));
+  document.getElementById("heroOriginalBtn").addEventListener("click", () => openLightbox(0));
+  document.getElementById("stripOpenAllBtn").addEventListener("click", () => openLightbox(0));
+  document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
+  document.getElementById("lightboxBackdrop").addEventListener("click", closeLightbox);
+  document.getElementById("lightboxPrev").addEventListener("click", () => {
+    lightboxIndex = (lightboxIndex - 1 + ORIGINAL_PAGES.length) % ORIGINAL_PAGES.length;
+    updateLightbox();
+  });
+  document.getElementById("lightboxNext").addEventListener("click", () => {
+    lightboxIndex = (lightboxIndex + 1) % ORIGINAL_PAGES.length;
+    updateLightbox();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (!lightbox.classList.contains("open")) return;
+    if (e.key === "Escape") closeLightbox();
+    if (e.key === "ArrowLeft") {
+      lightboxIndex = (lightboxIndex - 1 + ORIGINAL_PAGES.length) % ORIGINAL_PAGES.length;
+      updateLightbox();
+    }
+    if (e.key === "ArrowRight") {
+      lightboxIndex = (lightboxIndex + 1) % ORIGINAL_PAGES.length;
+      updateLightbox();
+    }
+  });
+
+  trayToggleBtn.addEventListener("click", openTray);
+  document.getElementById("trayCloseBtn").addEventListener("click", closeTray);
+  document.getElementById("trayBackdrop").addEventListener("click", closeTray);
+  document.getElementById("trayClearBtn").addEventListener("click", () => {
+    tray.clear();
+    renderTray();
+    closeTray();
+  });
+
+  trayItemsList.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-qty-id]");
+    if (!btn) return;
+    const entry = tray.get(btn.dataset.qtyId);
+    if (!entry) return;
+    entry.qty += Number(btn.dataset.qtyDelta);
+    if (entry.qty <= 0) tray.delete(entry.id);
+    renderTray();
+  });
+
+  trayCopyBtn.addEventListener("click", async () => {
+    if (tray.size === 0) return;
+    let total = 0;
+    const lines = ["YUKMIBONGA (육미본가) — Menu Selection:"];
+    tray.forEach((entry) => {
+      total += entry.price * entry.qty;
+      lines.push(`- ${entry.name} x${entry.qty} (${formatVnd(entry.price * entry.qty)})`);
+    });
+    lines.push(`Total (excl. VAT): ${formatVnd(total)}`);
+    try {
+      await navigator.clipboard.writeText(lines.join("\n"));
+      const orig = trayCopyBtn.textContent;
+      trayCopyBtn.textContent = t("tray_copied");
+      setTimeout(() => {
+        trayCopyBtn.textContent = orig;
+      }, 1600);
+    } catch {
+      // Clipboard may be restricted on some contexts; ignore gracefully
+    }
+  });
+
+  // Initial render
+  applyStaticI18n();
+  renderMenu();
+  renderOriginalPagesStrip();
+  renderTray();
+})();
