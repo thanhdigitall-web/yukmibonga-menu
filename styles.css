@@ -1,24 +1,28 @@
 :root {
-  --bg-stone: #121315;
-  --bg-stone-elevated: #1b1d20;
-  --bg-card: #1f2125;
-  --bg-card-hover: #26292e;
-  --border-subtle: rgba(255, 255, 255, 0.1);
-  --border-strong: rgba(255, 255, 255, 0.22);
+  --bg-stone: #111b19;
+  --bg-stone-elevated: #172623;
+  --bg-card: #182522;
+  --bg-card-hover: #20312d;
+  --pine: #19594c;
+  --pine-bright: #2f9680;
+  --pine-glow: rgba(40, 148, 124, 0.28);
+  --pine-border: rgba(66, 192, 165, 0.36);
+  --border-subtle: rgba(120, 210, 190, 0.16);
+  --border-strong: rgba(130, 220, 200, 0.32);
   --text-primary: #f6f3ec;
-  --text-secondary: #b8b3a8;
-  --text-muted: #888378;
+  --text-secondary: #c2cbc6;
+  --text-muted: #8fa099;
   --gold: #d4a853;
-  --gold-soft: rgba(212, 168, 83, 0.14);
+  --gold-soft: rgba(212, 168, 83, 0.15);
   --crimson: #c8372d;
-  --crimson-soft: rgba(200, 55, 45, 0.16);
+  --crimson-soft: rgba(200, 55, 45, 0.18);
   --font-sans: "Plus Jakarta Sans", "Noto Sans KR", system-ui, -apple-system, sans-serif;
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-kr: "Noto Sans KR", sans-serif;
   --radius-sm: 8px;
   --radius-md: 14px;
   --radius-lg: 20px;
-  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.48);
 }
 
 *,
@@ -43,23 +47,25 @@ body {
   overflow-x: hidden;
 }
 
-/* Subtle dark slate texture inspired by the original menu pages */
+/* Fluted forest-pine & charcoal ambient backdrop inspired by Yukmi Bonga interior */
 .stone-bg {
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(212, 168, 83, 0.08), transparent 60%),
-    radial-gradient(circle at 15% 40%, rgba(200, 55, 45, 0.06), transparent 45%),
+    radial-gradient(ellipse 75% 48% at 50% 0%, rgba(47, 150, 128, 0.22), transparent 62%),
+    radial-gradient(circle at 6% 24%, rgba(28, 122, 102, 0.26), transparent 44%),
+    radial-gradient(circle at 94% 28%, rgba(34, 136, 114, 0.24), transparent 46%),
+    radial-gradient(circle at 50% 75%, rgba(212, 168, 83, 0.06), transparent 55%),
     repeating-linear-gradient(
-      115deg,
-      rgba(255, 255, 255, 0.012) 0px,
-      rgba(255, 255, 255, 0.012) 1px,
-      transparent 1px,
-      transparent 4px
+      90deg,
+      rgba(54, 168, 144, 0.028) 0px,
+      rgba(54, 168, 144, 0.028) 2px,
+      transparent 2px,
+      transparent 14px
     ),
-    linear-gradient(180deg, #151619 0%, #101113 100%);
+    linear-gradient(180deg, #13221f 0%, #0f1917 55%, #0d1513 100%);
 }
 
 img {
@@ -87,9 +93,10 @@ button {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(16, 17, 19, 0.88);
+  background: rgba(15, 27, 24, 0.88);
   backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--pine-border);
+  box-shadow: 0 4px 24px rgba(20, 88, 74, 0.16);
 }
 
 .header-inner {
@@ -249,12 +256,18 @@ button {
 
 .hero-frame {
   position: relative;
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  border: 1px solid rgba(66, 192, 165, 0.45);
+  border-radius: var(--radius-lg);
   padding: clamp(18px, 3vw, 36px);
   background:
-    radial-gradient(circle at 80% 20%, rgba(212, 168, 83, 0.09), transparent 50%),
-    linear-gradient(160deg, rgba(28, 30, 34, 0.92), rgba(16, 17, 19, 0.96));
-  box-shadow: var(--shadow-lg);
+    radial-gradient(circle at 15% 15%, rgba(38, 144, 120, 0.24), transparent 52%),
+    radial-gradient(circle at 86% 20%, rgba(212, 168, 83, 0.11), transparent 48%),
+    radial-gradient(circle at 85% 85%, rgba(30, 124, 104, 0.22), transparent 52%),
+    linear-gradient(145deg, rgba(21, 52, 46, 0.88), rgba(15, 26, 24, 0.94));
+  box-shadow:
+    0 0 58px rgba(32, 134, 112, 0.26),
+    inset 0 0 36px rgba(40, 152, 128, 0.1),
+    var(--shadow-lg);
   display: grid;
   grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
   gap: clamp(20px, 3vw, 36px);
@@ -266,7 +279,8 @@ button {
   content: "";
   position: absolute;
   inset: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  border: 1px solid rgba(212, 168, 83, 0.18);
   pointer-events: none;
 }
 
@@ -385,11 +399,13 @@ button {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  background: rgba(12, 13, 15, 0.72);
-  border: 1px solid rgba(212, 168, 83, 0.28);
+  background: rgba(14, 30, 27, 0.78);
+  border: 1px solid rgba(66, 192, 165, 0.38);
   border-radius: var(--radius-lg);
   padding: 14px 16px 16px;
-  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.52);
+  box-shadow:
+    0 0 38px rgba(34, 140, 118, 0.22),
+    0 18px 46px rgba(0, 0, 0, 0.45);
 }
 
 .flipbook-topbar {
@@ -506,8 +522,15 @@ button {
   inset: 0;
   padding: 20px;
   background:
-    radial-gradient(circle at center, rgba(212, 168, 83, 0.12), transparent 68%),
-    linear-gradient(155deg, #1a1b1f 0%, #101114 100%);
+    radial-gradient(circle at center, rgba(42, 150, 126, 0.26), rgba(212, 168, 83, 0.08) 54%, transparent 76%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(66, 192, 165, 0.04) 0px,
+      rgba(66, 192, 165, 0.04) 2px,
+      transparent 2px,
+      transparent 10px
+    ),
+    linear-gradient(155deg, #163730 0%, #10201d 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -860,10 +883,10 @@ button {
   position: sticky;
   top: 68px;
   z-index: 40;
-  background: rgba(18, 19, 21, 0.94);
+  background: rgba(16, 29, 26, 0.93);
   backdrop-filter: blur(12px);
-  border-top: 1px solid var(--border-subtle);
-  border-bottom: 1px solid var(--border-subtle);
+  border-top: 1px solid var(--pine-border);
+  border-bottom: 1px solid var(--pine-border);
   padding: 16px 0 12px;
 }
 
@@ -1014,7 +1037,8 @@ button {
 
 .dish-card:hover {
   transform: translateY(-2px);
-  border-color: rgba(212, 168, 83, 0.35);
+  border-color: rgba(66, 192, 165, 0.45);
+  box-shadow: 0 10px 28px rgba(26, 118, 98, 0.22);
   background: var(--bg-card-hover);
 }
 
@@ -1814,9 +1838,11 @@ button {
 
 /* Footer */
 .site-footer {
-  border-top: 1px solid var(--border-subtle);
+  border-top: 1px solid var(--pine-border);
   padding: 36px 0 92px;
-  background: #0d0e10;
+  background:
+    radial-gradient(ellipse 60% 80% at 50% 0%, rgba(30, 124, 104, 0.16), transparent 70%),
+    #0e1816;
 }
 
 .footer-inner {
@@ -1833,6 +1859,17 @@ button {
   align-items: center;
   gap: 4px;
   margin-bottom: 6px;
+}
+
+.footer-contact {
+  margin: 0 0 6px;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.footer-contact a {
+  color: var(--gold);
 }
 
 .footer-vat {
