@@ -390,6 +390,51 @@ button {
   border: 1px solid var(--border-subtle);
 }
 
+.hero-quick-links {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.quick-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  transition: transform 0.18s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.quick-pill:hover {
+  transform: translateY(-1px);
+  border-color: var(--pine-bright);
+  background: rgba(47, 150, 128, 0.16);
+}
+
+.quick-pill-book {
+  border-color: rgba(212, 168, 83, 0.45);
+  background: var(--gold-soft);
+  color: var(--gold);
+}
+
+.quick-pill-book:hover {
+  background: rgba(212, 168, 83, 0.25);
+  border-color: var(--gold);
+}
+
+.quick-pill-map {
+  border-color: var(--pine-border);
+  background: rgba(25, 89, 76, 0.35);
+}
+
 /* Hero Interactive 3D Flipbook Menu */
 .hero-flipbook {
   position: relative;
@@ -1534,6 +1579,62 @@ button {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+/* Booking & Google Maps Section */
+.visit-section {
+  margin-top: 44px;
+}
+
+.visit-card {
+  border: 1px solid var(--pine-border);
+  border-radius: var(--radius-lg);
+  padding: clamp(22px, 3.5vw, 36px);
+  background:
+    radial-gradient(circle at 90% 20%, rgba(47, 150, 128, 0.22), transparent 50%),
+    radial-gradient(circle at 12% 80%, rgba(212, 168, 83, 0.09), transparent 50%),
+    linear-gradient(145deg, rgba(22, 48, 43, 0.88), rgba(16, 28, 26, 0.94));
+  box-shadow: 0 0 42px rgba(26, 118, 98, 0.2), var(--shadow-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.visit-info {
+  flex: 1 1 340px;
+}
+
+.visit-title {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.45rem, 2.6vw, 1.95rem);
+  line-height: 1.15;
+}
+
+.visit-address {
+  margin: 0 0 8px;
+  font-weight: 700;
+  color: var(--gold);
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.visit-sub {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  max-width: 520px;
+}
+
+.visit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
 }
 
 /* Floating Tray Button */
