@@ -11,7 +11,9 @@
       hero_cta_menu: "Xem Danh Sách Món",
       flip_badge: "MENU LẬT TRANG",
       flip_zoom: "Phóng to ⛶",
-      flip_hint: "Chạm để lật ↻",
+      flip_hint: "Kéo hoặc chạm để lật sách ↻",
+      flip_open_hint: "Mở trang bên phải để xem menu →",
+      flip_restart: "↺ Lật lại từ bìa",
       flip_prev: "Trước",
       flip_next: "Sau",
       chap_cover: "01 Bìa",
@@ -75,7 +77,9 @@
       hero_cta_menu: "상세 메뉴 목록 보기",
       flip_badge: "플립북 메뉴",
       flip_zoom: "크게 보기 ⛶",
-      flip_hint: "눌러서 넘기기 ↻",
+      flip_hint: "밀거나 눌러서 책 넘기기 ↻",
+      flip_open_hint: "오른쪽 페이지를 넘겨 메뉴를 보세요 →",
+      flip_restart: "↺ 표지부터 다시 보기",
       flip_prev: "이전",
       flip_next: "다음",
       chap_cover: "01 표지",
@@ -139,7 +143,9 @@
       hero_cta_menu: "Browse Dish List",
       flip_badge: "FLIPBOOK MENU",
       flip_zoom: "Zoom ⛶",
-      flip_hint: "Tap to flip ↻",
+      flip_hint: "Drag or tap to turn page ↻",
+      flip_open_hint: "Turn the right page to open menu →",
+      flip_restart: "↺ Back to Cover",
       flip_prev: "Prev",
       flip_next: "Next",
       chap_cover: "01 Cover",
@@ -477,14 +483,23 @@
   let activeCategory = "all";
   let searchQuery = "";
   let lightboxIndex = 0;
-  let flipIndex = 0;
+  let flipPos = 0; // spread index (0..6) on desktop, page index (0..11) on mobile
   let flipAnimTimer = null;
+  let wasSpreadMode = window.innerWidth > 768;
   const tray = new Map(); // id -> { id, name, price, priceLabel, qty }
 
   // DOM refs
-  const flipBaseImg = document.getElementById("flipBaseImg");
-  const flipFrontImg = document.getElementById("flipFrontImg");
+  const flipbookBook = document.getElementById("flipbookBook");
+  const flipLeftImg = document.getElementById("flipLeftImg");
+  const flipLeftEndpaper = document.getElementById("flipLeftEndpaper");
+  const flipRightImg = document.getElementById("flipRightImg");
+  const flipRightEndpaper = document.getElementById("flipRightEndpaper");
   const flipLeaf = document.getElementById("flipLeaf");
+  const flipLeafFrontImg = document.getElementById("flipLeafFrontImg");
+  const flipLeafBackImg = document.getElementById("flipLeafBackImg");
+  const flipLeafBackFallback = document.getElementById("flipLeafBackFallback");
+  const flipSheenFront = document.getElementById("flipSheenFront");
+  const flipSheenBack = document.getElementById("flipSheenBack");
   const flipCounter = document.getElementById("flipCounter");
   const flipTitle = document.getElementById("flipTitle");
   const flipCornerHint = document.getElementById("flipCornerHint");
@@ -995,126 +1010,343 @@
     updateLightbox();
   });
 
-  function preloadNeighbors(idx) {
-    const prev = ORIGINAL_PAGES[(idx - 1 + ORIGINAL_PAGES.length) % ORIGINAL_PAGES.length];
-    const next = ORIGINAL_PAGES[(idx + 1) % ORIGINAL_PAGES.length];
-    [prev, next].forEach((p) => {
-      const img = new Image();
-      img.src = p.src;
+  const isSpreadMode = () => window.innerWidth > 768;
+  const maxFlipPos = () => (isSpreadMode() ? 6 : ORIGINAL_PAGES.length - 1);
+
+  function getSpreadPages(pos) {
+    if (!isSpreadMode()) {
+      return { left: null, right: pos };
+    }
+    if (pos === 0) return { left: null, right: 0 };
+    if (pos === 6) return { left: 11, right: null };
+    return { left: pos * 2 - 1, right: pos * 2 };
+  }
+
+  function currentLeadPageIndex() {
+    const { left, right } = getSpreadPages(flipPos);
+    return right !== null ? right : left;
+  }
+
+  function pageToPos(pageIdx) {
+    if (!isSpreadMode()) return pageIdx;
+    if (pageIdx <= 0) return 0;
+    return Math.min(6, Math.ceil(pageIdx / 2));
+  }
+
+  function preloadAround(pos) {
+    [pos - 1, pos, pos + 1].forEach((p) => {
+      if (p < 0 || p > maxFlipPos()) return;
+      const { left, right } = getSpreadPages(p);
+      [left, right].forEach((idx) => {
+        if (idx !== null && ORIGINAL_PAGES[idx]) {
+          const img = new Image();
+          img.src = ORIGINAL_PAGES[idx].src;
+        }
+      });
     });
+  }
+
+  function applyStaticSlots(pos) {
+    const { left, right } = getSpreadPages(pos);
+
+    if (left !== null) {
+      flipLeftImg.src = ORIGINAL_PAGES[left].src;
+      flipLeftImg.alt = pageLabel(ORIGINAL_PAGES[left]);
+      flipLeftEndpaper.classList.add("hidden");
+    } else {
+      flipLeftEndpaper.classList.remove("hidden");
+    }
+
+    if (right !== null) {
+      flipRightImg.src = ORIGINAL_PAGES[right].src;
+      flipRightImg.alt = pageLabel(ORIGINAL_PAGES[right]);
+      flipRightEndpaper.classList.add("hidden");
+    } else {
+      flipRightEndpaper.classList.remove("hidden");
+    }
   }
 
   function updateFlipUI() {
-    const page = ORIGINAL_PAGES[flipIndex];
-    const lbl = pageLabel(page);
-    flipCounter.textContent = `${flipIndex + 1} / ${ORIGINAL_PAGES.length}`;
-    flipTitle.textContent = lbl;
-    flipBaseImg.alt = lbl;
+    const { left, right } = getSpreadPages(flipPos);
 
-    if (flipCornerHint) {
-      flipCornerHint.classList.toggle("is-hidden", flipIndex !== 0);
+    if (isSpreadMode()) {
+      if (left !== null && right !== null) {
+        flipCounter.textContent = `${left + 1}–${right + 1} / ${ORIGINAL_PAGES.length}`;
+        flipTitle.textContent = `${pageLabel(ORIGINAL_PAGES[left])}  |  ${pageLabel(ORIGINAL_PAGES[right])}`;
+      } else if (right !== null) {
+        flipCounter.textContent = `${right + 1} / ${ORIGINAL_PAGES.length}`;
+        flipTitle.textContent = pageLabel(ORIGINAL_PAGES[right]);
+      } else {
+        flipCounter.textContent = `${left + 1} / ${ORIGINAL_PAGES.length}`;
+        flipTitle.textContent = pageLabel(ORIGINAL_PAGES[left]);
+      }
+    } else {
+      flipCounter.textContent = `${flipPos + 1} / ${ORIGINAL_PAGES.length}`;
+      flipTitle.textContent = pageLabel(ORIGINAL_PAGES[flipPos]);
     }
 
+    if (flipCornerHint) {
+      flipCornerHint.classList.toggle("is-hidden", flipPos !== 0);
+    }
+
+    const activePageIdx = left !== null && right !== null ? right : (right !== null ? right : left);
     const chapBtns = Array.from(flipChapters.querySelectorAll(".flip-chap"));
     let activeChap = chapBtns[0];
     chapBtns.forEach((btn) => {
-      const startIdx = Number(btn.dataset.flipTo);
-      if (flipIndex >= startIdx) activeChap = btn;
+      const targetPage = Number(btn.dataset.flipTo);
+      if (activePageIdx >= targetPage || (left !== null && left >= targetPage)) {
+        activeChap = btn;
+      }
     });
     chapBtns.forEach((btn) => btn.classList.toggle("active", btn === activeChap));
-    preloadNeighbors(flipIndex);
+    preloadAround(flipPos);
   }
 
-  function flipToPage(targetIdx, direction) {
-    const nextIdx = (targetIdx + ORIGINAL_PAGES.length) % ORIGINAL_PAGES.length;
-    if (nextIdx === flipIndex) return;
-
-    const prevIdx = flipIndex;
-    const isForward = direction ? direction === "next" : nextIdx > prevIdx;
-
+  function finishLeafTurn(commitPos) {
     if (flipAnimTimer) {
       clearTimeout(flipAnimTimer);
       flipAnimTimer = null;
-      flipLeaf.classList.remove("is-flipping-next", "is-flipping-prev");
     }
-
-    flipIndex = nextIdx;
+    flipLeaf.classList.remove("is-visible", "is-animating");
+    flipLeaf.style.transform = "";
+    flipPos = commitPos;
+    applyStaticSlots(flipPos);
     updateFlipUI();
+  }
 
-    if (isForward) {
-      flipFrontImg.src = ORIGINAL_PAGES[prevIdx].src;
-      flipBaseImg.src = ORIGINAL_PAGES[nextIdx].src;
-      void flipLeaf.offsetWidth;
-      flipLeaf.classList.add("is-flipping-next");
-      flipAnimTimer = setTimeout(() => {
-        flipLeaf.classList.remove("is-flipping-next");
-        flipAnimTimer = null;
-      }, 560);
+  function setupTurnLeaf(fromPos, toPos) {
+    const isForward = toPos > fromPos;
+    const fromPages = getSpreadPages(fromPos);
+    const toPages = getSpreadPages(toPos);
+
+    if (isSpreadMode()) {
+      if (isForward) {
+        // Left stays fromPages.left; Right immediately becomes toPages.right underneath
+        if (fromPages.left !== null) {
+          flipLeftImg.src = ORIGINAL_PAGES[fromPages.left].src;
+          flipLeftEndpaper.classList.add("hidden");
+        } else {
+          flipLeftEndpaper.classList.remove("hidden");
+        }
+        if (toPages.right !== null) {
+          flipRightImg.src = ORIGINAL_PAGES[toPages.right].src;
+          flipRightEndpaper.classList.add("hidden");
+        } else {
+          flipRightEndpaper.classList.remove("hidden");
+        }
+        flipLeafFrontImg.src = ORIGINAL_PAGES[fromPages.right].src;
+        flipLeafBackImg.src = ORIGINAL_PAGES[toPages.left].src;
+        flipLeafBackImg.classList.remove("hidden");
+        flipLeafBackFallback.classList.add("hidden");
+      } else {
+        // Backward: Left immediately becomes toPages.left; Right stays fromPages.right
+        if (toPages.left !== null) {
+          flipLeftImg.src = ORIGINAL_PAGES[toPages.left].src;
+          flipLeftEndpaper.classList.add("hidden");
+        } else {
+          flipLeftEndpaper.classList.remove("hidden");
+        }
+        if (fromPages.right !== null) {
+          flipRightImg.src = ORIGINAL_PAGES[fromPages.right].src;
+          flipRightEndpaper.classList.add("hidden");
+        } else {
+          flipRightEndpaper.classList.remove("hidden");
+        }
+        flipLeafFrontImg.src = ORIGINAL_PAGES[toPages.right].src;
+        flipLeafBackImg.src = ORIGINAL_PAGES[fromPages.left].src;
+        flipLeafBackImg.classList.remove("hidden");
+        flipLeafBackFallback.classList.add("hidden");
+      }
     } else {
-      flipBaseImg.src = ORIGINAL_PAGES[prevIdx].src;
-      flipFrontImg.src = ORIGINAL_PAGES[nextIdx].src;
-      void flipLeaf.offsetWidth;
-      flipLeaf.classList.add("is-flipping-prev");
-      flipAnimTimer = setTimeout(() => {
-        flipBaseImg.src = ORIGINAL_PAGES[nextIdx].src;
-        flipLeaf.classList.remove("is-flipping-prev");
-        flipAnimTimer = null;
-      }, 560);
+      // Mobile single-page book flip
+      flipLeafBackImg.classList.add("hidden");
+      flipLeafBackFallback.classList.remove("hidden");
+      if (isForward) {
+        flipRightImg.src = ORIGINAL_PAGES[toPos].src;
+        flipRightEndpaper.classList.add("hidden");
+        flipLeafFrontImg.src = ORIGINAL_PAGES[fromPos].src;
+      } else {
+        flipRightImg.src = ORIGINAL_PAGES[fromPos].src;
+        flipRightEndpaper.classList.add("hidden");
+        flipLeafFrontImg.src = ORIGINAL_PAGES[toPos].src;
+      }
     }
   }
 
-  document.getElementById("openOriginalMenuBtn").addEventListener("click", () => openLightbox(flipIndex));
-  document.getElementById("heroOriginalBtn").addEventListener("click", () => openLightbox(flipIndex));
+  function flipToPos(targetPos, wrapAround = false) {
+    const maxP = maxFlipPos();
+    let nextPos = targetPos;
+    if (wrapAround) {
+      nextPos = (targetPos + maxP + 1) % (maxP + 1);
+    } else {
+      nextPos = Math.max(0, Math.min(maxP, targetPos));
+    }
+
+    if (flipAnimTimer) {
+      finishLeafTurn(flipPos);
+    }
+    if (nextPos === flipPos) return;
+
+    const fromPos = flipPos;
+    const isForward = nextPos > fromPos;
+    setupTurnLeaf(fromPos, nextPos);
+
+    flipLeaf.classList.remove("is-animating");
+    flipLeaf.style.transform = isForward ? "rotateY(0deg)" : "rotateY(-180deg)";
+    flipLeaf.classList.add("is-visible");
+    void flipLeaf.offsetWidth;
+
+    flipPos = nextPos;
+    updateFlipUI();
+
+    flipLeaf.classList.add("is-animating");
+    flipLeaf.style.transform = isForward ? "rotateY(-180deg)" : "rotateY(0deg)";
+
+    flipAnimTimer = setTimeout(() => {
+      finishLeafTurn(nextPos);
+    }, 640);
+  }
+
+  // Interactive Pointer Drag-to-Flip (Mouse & Touch)
+  let dragState = null;
+
+  flipbookBook.addEventListener("pointerdown", (e) => {
+    if (e.target.closest("#flipRestartBtn") || e.target.closest(".flip-zone")) return;
+    if (flipAnimTimer) finishLeafTurn(flipPos);
+
+    const rect = flipbookBook.getBoundingClientRect();
+    const relX = e.clientX - rect.left;
+    const preferNext = relX >= rect.width * 0.5;
+
+    dragState = {
+      pointerId: e.pointerId,
+      startX: e.clientX,
+      rectWidth: rect.width,
+      preferNext,
+      active: false,
+      fromPos: flipPos,
+      toPos: flipPos,
+      progress: 0
+    };
+  });
+
+  window.addEventListener("pointermove", (e) => {
+    if (!dragState || e.pointerId !== dragState.pointerId) return;
+    const dx = e.clientX - dragState.startX;
+
+    if (!dragState.active) {
+      if (Math.abs(dx) < 8) return;
+      const isForward = dx < 0;
+      const target = isForward ? dragState.fromPos + 1 : dragState.fromPos - 1;
+      if (target < 0 || target > maxFlipPos()) {
+        dragState = null;
+        return;
+      }
+      dragState.active = true;
+      dragState.isForward = isForward;
+      dragState.toPos = target;
+      setupTurnLeaf(dragState.fromPos, dragState.toPos);
+      flipLeaf.classList.remove("is-animating");
+      flipLeaf.classList.add("is-visible");
+    }
+
+    const span = Math.max(140, dragState.rectWidth * (isSpreadMode() ? 0.45 : 0.75));
+    const raw = dragState.isForward ? -dx / span : dx / span;
+    const progress = Math.max(0, Math.min(1, raw));
+    dragState.progress = progress;
+
+    const angle = dragState.isForward ? -progress * 180 : -180 + progress * 180;
+    flipLeaf.style.transform = `rotateY(${angle.toFixed(1)}deg)`;
+    const sheenAlpha = (0.18 + 0.58 * Math.sin(progress * Math.PI)).toFixed(2);
+    flipSheenFront.style.opacity = sheenAlpha;
+    flipSheenBack.style.opacity = sheenAlpha;
+  });
+
+  function endDrag(e) {
+    if (!dragState || e.pointerId !== dragState.pointerId) return;
+    const state = dragState;
+    dragState = null;
+
+    if (!state.active) {
+      // Tap/click on book body without dragging
+      if (Math.abs(e.clientX - state.startX) < 8) {
+        if (state.preferNext && state.fromPos < maxFlipPos()) {
+          flipToPos(state.fromPos + 1);
+        } else if (!state.preferNext && state.fromPos > 0) {
+          flipToPos(state.fromPos - 1);
+        }
+      }
+      return;
+    }
+
+    const shouldCommit = state.progress >= 0.22;
+    const finalPos = shouldCommit ? state.toPos : state.fromPos;
+    const targetAngle =
+      state.isForward
+        ? (shouldCommit ? -180 : 0)
+        : (shouldCommit ? 0 : -180);
+
+    flipLeaf.classList.add("is-animating");
+    flipLeaf.style.transform = `rotateY(${targetAngle}deg)`;
+    flipSheenFront.style.opacity = "";
+    flipSheenBack.style.opacity = "";
+
+    flipPos = finalPos;
+    updateFlipUI();
+
+    flipAnimTimer = setTimeout(() => {
+      finishLeafTurn(finalPos);
+    }, 640);
+  }
+
+  window.addEventListener("pointerup", endDrag);
+  window.addEventListener("pointercancel", endDrag);
+
+  window.addEventListener("resize", () => {
+    const nowSpread = isSpreadMode();
+    if (nowSpread !== wasSpreadMode) {
+      if (flipAnimTimer) finishLeafTurn(flipPos);
+      const lead = wasSpreadMode
+        ? (flipPos === 0 ? 0 : flipPos === 6 ? 11 : flipPos * 2 - 1)
+        : flipPos;
+      wasSpreadMode = nowSpread;
+      flipPos = pageToPos(lead);
+      applyStaticSlots(flipPos);
+      updateFlipUI();
+    }
+  });
+
+  document.getElementById("openOriginalMenuBtn").addEventListener("click", () => openLightbox(currentLeadPageIndex()));
+  document.getElementById("heroOriginalBtn").addEventListener("click", () => openLightbox(currentLeadPageIndex()));
   document.getElementById("heroFlipStartBtn").addEventListener("click", () => {
     const flipEl = document.getElementById("topFlipbook");
     if (flipEl) {
       flipEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
-    flipToPage(flipIndex === 0 ? 1 : flipIndex + 1, "next");
+    flipToPos(flipPos === 0 ? 1 : flipPos + 1, true);
   });
 
-  document.getElementById("flipPrevBtn").addEventListener("click", () => flipToPage(flipIndex - 1, "prev"));
-  document.getElementById("flipNextBtn").addEventListener("click", () => flipToPage(flipIndex + 1, "next"));
-  document.getElementById("flipZonePrev").addEventListener("click", () => flipToPage(flipIndex - 1, "prev"));
-  document.getElementById("flipZoneNext").addEventListener("click", () => flipToPage(flipIndex + 1, "next"));
+  document.getElementById("flipRestartBtn").addEventListener("click", () => flipToPos(0));
+  document.getElementById("flipPrevBtn").addEventListener("click", () => flipToPos(flipPos - 1, true));
+  document.getElementById("flipNextBtn").addEventListener("click", () => flipToPos(flipPos + 1, true));
+  document.getElementById("flipZonePrev").addEventListener("click", () => flipToPos(flipPos - 1, true));
+  document.getElementById("flipZoneNext").addEventListener("click", () => flipToPos(flipPos + 1, true));
 
   flipChapters.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-flip-to]");
     if (!btn) return;
-    flipToPage(Number(btn.dataset.flipTo));
+    flipToPos(pageToPos(Number(btn.dataset.flipTo)));
   });
 
   flipbookStage.addEventListener("keydown", (e) => {
     if (e.key === "ArrowLeft") {
       e.preventDefault();
-      flipToPage(flipIndex - 1, "prev");
+      flipToPos(flipPos - 1, true);
     } else if (e.key === "ArrowRight") {
       e.preventDefault();
-      flipToPage(flipIndex + 1, "next");
+      flipToPos(flipPos + 1, true);
     }
   });
-
-  let touchStartX = null;
-  flipbookStage.addEventListener(
-    "touchstart",
-    (e) => {
-      if (e.touches.length === 1) touchStartX = e.touches[0].clientX;
-    },
-    { passive: true }
-  );
-  flipbookStage.addEventListener(
-    "touchend",
-    (e) => {
-      if (touchStartX === null || !e.changedTouches.length) return;
-      const dx = e.changedTouches[0].clientX - touchStartX;
-      touchStartX = null;
-      if (Math.abs(dx) > 40) {
-        if (dx < 0) flipToPage(flipIndex + 1, "next");
-        else flipToPage(flipIndex - 1, "prev");
-      }
-    },
-    { passive: true }
-  );
 
   document.getElementById("stripOpenAllBtn").addEventListener("click", () => openLightbox(0));
   document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
@@ -1183,6 +1415,7 @@
 
   // Initial render
   applyStaticI18n();
+  applyStaticSlots(flipPos);
   updateFlipUI();
   renderMenu();
   renderOriginalPagesStrip();

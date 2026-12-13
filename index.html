@@ -122,22 +122,70 @@
 
           <div class="flipbook-stage" id="flipbookStage" tabindex="0" aria-roledescription="flipbook">
             <div class="flipbook-book" id="flipbookBook">
-              <img
-                id="flipBaseImg"
-                class="flipbook-base-img"
-                src="./assets/menu-pages/page-00-cover.jpg"
-                alt="01 · Bìa Menu (Cover)"
-              />
+              <!-- Left Page (shown in Desktop Open-Book Spread mode) -->
+              <div class="flipbook-slot flipbook-left" id="flipLeftSlot">
+                <img
+                  id="flipLeftImg"
+                  class="flipbook-page-img"
+                  src="./assets/menu-pages/page-00-cover.jpg"
+                  alt=""
+                />
+                <div class="flipbook-endpaper flipbook-endpaper-front" id="flipLeftEndpaper">
+                  <div class="endpaper-seal" aria-hidden="true">
+                    <svg viewBox="0 0 120 120" width="76" height="76" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="60" cy="60" r="55" stroke="currentColor" stroke-width="3.6" />
+                      <line x1="60" y1="6" x2="60" y2="114" stroke="currentColor" stroke-width="2.6" />
+                      <line x1="6" y1="60" x2="114" y2="60" stroke="currentColor" stroke-width="2.6" />
+                      <text x="33" y="47" text-anchor="middle" fill="currentColor" font-size="31" font-weight="700" font-family="'Noto Sans KR', sans-serif">육</text>
+                      <text x="86" y="47" text-anchor="middle" fill="currentColor" font-size="31" font-weight="700" font-family="'Noto Sans KR', sans-serif">미</text>
+                      <text x="33" y="96" text-anchor="middle" fill="currentColor" font-size="31" font-weight="700" font-family="'Noto Sans KR', sans-serif">본</text>
+                      <text x="86" y="96" text-anchor="middle" fill="currentColor" font-size="31" font-weight="700" font-family="'Noto Sans KR', sans-serif">가</text>
+                    </svg>
+                  </div>
+                  <p class="endpaper-kr">육미본가</p>
+                  <p class="endpaper-en">YUKMIBONGA</p>
+                  <p class="endpaper-sub">Premium Fresh Meat · Korea BBQ House</p>
+                  <span class="endpaper-cta" data-i18n="flip_open_hint">Mở trang bên phải để xem menu →</span>
+                </div>
+                <div class="flipbook-gutter-shadow flipbook-gutter-left" aria-hidden="true"></div>
+              </div>
+
+              <!-- Right Page (also acts as active page on Mobile) -->
+              <div class="flipbook-slot flipbook-right" id="flipRightSlot">
+                <img
+                  id="flipRightImg"
+                  class="flipbook-page-img"
+                  src="./assets/menu-pages/page-00-cover.jpg"
+                  alt="01 · Bìa Menu (Cover)"
+                />
+                <div class="flipbook-endpaper flipbook-endpaper-back hidden" id="flipRightEndpaper">
+                  <p class="endpaper-kr">감사합니다</p>
+                  <p class="endpaper-en">YUKMIBONGA</p>
+                  <p class="endpaper-sub" data-i18n="vat_full">Giá tại Yukmibonga chưa bao gồm thuế VAT. Rất mong quý khách thông cảm. Xin cảm ơn!</p>
+                  <button type="button" class="btn btn-outline btn-sm" id="flipRestartBtn" data-i18n="flip_restart">
+                    ↺ Lật lại từ bìa
+                  </button>
+                </div>
+                <div class="flipbook-gutter-shadow flipbook-gutter-right" aria-hidden="true"></div>
+                <div class="flipbook-corner-curl" id="flipCornerCurl" aria-hidden="true"></div>
+              </div>
+
+              <!-- Center Book Spine Crease (Desktop 2-page mode) -->
+              <div class="flipbook-spine" aria-hidden="true"></div>
+
+              <!-- 3D Turning Page Leaf -->
               <div class="flipbook-leaf" id="flipLeaf" aria-hidden="true">
                 <div class="flipbook-face flipbook-face-front">
-                  <img id="flipFrontImg" src="./assets/menu-pages/page-00-cover.jpg" alt="" />
-                  <div class="flipbook-sheen"></div>
+                  <img id="flipLeafFrontImg" src="./assets/menu-pages/page-00-cover.jpg" alt="" />
+                  <div class="flipbook-sheen" id="flipSheenFront"></div>
                 </div>
                 <div class="flipbook-face flipbook-face-back">
-                  <div class="flipbook-back-emblem">
+                  <img id="flipLeafBackImg" src="./assets/menu-pages/page-01-salad-bar.jpg" alt="" />
+                  <div class="flipbook-back-fallback hidden" id="flipLeafBackFallback">
                     <span>육미본가</span>
                     <small>YUKMIBONGA</small>
                   </div>
+                  <div class="flipbook-sheen flipbook-sheen-back" id="flipSheenBack"></div>
                 </div>
               </div>
 
@@ -148,7 +196,7 @@
                 <span aria-hidden="true">›</span>
               </button>
 
-              <span class="flip-corner-hint" id="flipCornerHint" data-i18n="flip_hint">Chạm để lật ↻</span>
+              <span class="flip-corner-hint" id="flipCornerHint" data-i18n="flip_hint">Kéo hoặc chạm để lật sách ↻</span>
             </div>
           </div>
 
