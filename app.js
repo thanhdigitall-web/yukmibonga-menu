@@ -26,6 +26,10 @@
       perk_1: "Thịt ủ rượu vang nhiệt độ thấp",
       perk_2: "Quầy Salad 10 món & Soda Refill miễn phí",
       perk_3: "Ghẹ sống sốt cay 500g mang về",
+      maps_rating_label: "Đánh giá Google Maps",
+      maps_view_reviews: "Xem đánh giá",
+      maps_reviews_unit: "đánh giá",
+      visit_hours: "Giờ mở cửa: 11:00 – 15:00 & 17:00 – 22:00 (hằng ngày)",
       cta_book_fanpage: "Đặt Bàn (Fanpage)",
       cta_google_map: "Chỉ Đường (Google Maps)",
       visit_eyebrow: "ĐẶT BÀN & CHỈ ĐƯỜNG",
@@ -101,6 +105,10 @@
       perk_1: "저온냉장 와인 숙성 프리미엄 고기",
       perk_2: "샐러드바 10종 & 무제한 탄산음료 무료",
       perk_3: "양념게장 500g 포장 판매",
+      maps_rating_label: "구글 지도 평점",
+      maps_view_reviews: "리뷰 보기",
+      maps_reviews_unit: "개 리뷰",
+      visit_hours: "영업시간: 매일 11:00 – 15:00 & 17:00 – 22:00",
       cta_book_fanpage: "예약하기 (페이스북)",
       cta_google_map: "오시는 길 (구글 지도)",
       visit_eyebrow: "RESERVATION & DIRECTIONS",
@@ -176,6 +184,10 @@
       perk_1: "Low-temperature wine-aged meats",
       perk_2: "Free 10-item Salad Bar & Soda Refills",
       perk_3: "Spicy Marinated Raw Crab takeout (500g)",
+      maps_rating_label: "Google Maps Rating",
+      maps_view_reviews: "Read reviews",
+      maps_reviews_unit: "reviews",
+      visit_hours: "Open daily: 11:00 – 15:00 & 17:00 – 22:00",
       cta_book_fanpage: "Book Table (Fanpage)",
       cta_google_map: "Directions (Google Maps)",
       visit_eyebrow: "RESERVATIONS & DIRECTIONS",
@@ -506,16 +518,32 @@
   const pageLabel = (page) => page[currentLang] || page.vi;
 
   // State
-  let currentLang = "vi";
+  const urlParams = new URLSearchParams(window.location.search);
+  const queryLang = urlParams.get("lang");
+  const docDefaultLang = document.documentElement.dataset.defaultLang;
+  const resolveInitialLang = () => {
+    const candidate = queryLang || docDefaultLang || "vi";
+    return UI_TEXT[candidate] ? candidate : "vi";
+  };
+
+  let currentLang = resolveInitialLang();
   let activeCategory = "all";
   let searchQuery = "";
   let lightboxIndex = 0;
   let flipPos = 0; // spread index (0..6) on desktop, page index (0..11) on mobile
   let flipAnimTimer = null;
   let wasSpreadMode = window.innerWidth > 768;
+  let mapsReviewData = {
+    rating: 5.0,
+    reviewCount: 85,
+    mapUrl: "https://maps.app.goo.gl/twR6SVk91pJfp7eDA"
+  };
   const tray = new Map(); // id -> { id, name, price, priceLabel, qty }
 
   // DOM refs
+  const mapsRatingBanner = document.getElementById("mapsRatingBanner");
+  const mapsScoreVal = document.getElementById("mapsScoreVal");
+  const mapsCountText = document.getElementById("mapsCountText");
   const flipbookBook = document.getElementById("flipbookBook");
   const flipLeftImg = document.getElementById("flipLeftImg");
   const flipLeftEndpaper = document.getElementById("flipLeftEndpaper");
@@ -986,12 +1014,64 @@
     return String(str).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
   }
 
+  function renderMapsRating() {
+    if (!mapsRatingBanner) return;
+    const count = Number(mapsReviewData.reviewCount || 0);
+    const rating = Number(mapsReviewData.rating || 0);
+
+    // Always show when there are reviews (> 0); hide when 0
+    if (count > 0 && rating > 0) {
+      mapsRatingBanner.classList.remove("hidden");
+      if (mapsScoreVal) mapsScoreVal.textContent = rating.toFixed(1);
+      if (mapsCountText) mapsCountText.textContent = `${count} ${t("maps_reviews_unit")}`;
+      if (mapsReviewData.mapUrl) mapsRatingBanner.href = mapsReviewData.mapUrl;
+    } else {
+      mapsRatingBanner.classList.add("hidden");
+    }
+  }
+
+  async function loadMapsReviews() {
+    renderMapsRating();
+    try {
+      const res = await fetch("./reviews.json", { cache: "no-store" });
+      if (!res.ok) return;
+      const json = await res.json();
+      if (json && typeof json.reviewCount === "number") {
+        mapsReviewData = { ...mapsReviewData, ...json };
+        renderMapsRating();
+      }
+      if (json && json.apiEndpoint) {
+        const liveRes = await fetch(json.apiEndpoint, { cache: "no-store" });
+        if (liveRes.ok) {
+          const liveJson = await liveRes.json();
+          if (liveJson && typeof liveJson.reviewCount === "number") {
+            mapsReviewData = { ...mapsReviewData, ...liveJson };
+            renderMapsRating();
+          }
+        }
+      }
+    } catch {
+      // Fallback data already rendered when running on file:// or offline
+    }
+  }
+
+  function syncLangUI() {
+    document.querySelectorAll(".lang-btn").forEach((b) => {
+      b.classList.toggle("active", b.dataset.lang === currentLang);
+    });
+    document.querySelectorAll("[data-lang-link]").forEach((a) => {
+      a.classList.toggle("active", a.dataset.langLink === currentLang);
+    });
+    document.documentElement.lang = currentLang === "kr" ? "ko" : currentLang;
+  }
+
   // Event listeners
   document.querySelectorAll(".lang-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       currentLang = btn.dataset.lang;
-      document.querySelectorAll(".lang-btn").forEach((b) => b.classList.toggle("active", b === btn));
+      syncLangUI();
       applyStaticI18n();
+      renderMapsRating();
       updateFlipUI();
       renderMenu();
       renderOriginalPagesStrip();
@@ -1441,7 +1521,9 @@
   });
 
   // Initial render
+  syncLangUI();
   applyStaticI18n();
+  loadMapsReviews();
   applyStaticSlots(flipPos);
   updateFlipUI();
   renderMenu();

@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>YUKMIBONGA (육미본가) — Premium Fresh Meat · Korea BBQ House</title>
   <meta name="description" content="Nhà hàng nướng Hàn Quốc Yukmi Bonga (육미본가) — Thịt bò, sườn cừu, thịt heo ủ rượu vang thượng hạng, miễn phí quầy salad & nước ngọt refill. Xem thực đơn đầy đủ chỉ với 1 click." />
+  <link rel="alternate" hreflang="vi" href="./index.html" />
+  <link rel="alternate" hreflang="ko" href="./kr.html" />
+  <link rel="alternate" hreflang="en" href="./en.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Noto+Sans+KR:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -55,6 +58,32 @@
   <main>
     <!-- Hero Section -->
     <section class="hero">
+      <!-- Top Google Maps Rating Bar (always shown when reviewCount > 0) -->
+      <div class="container">
+        <a
+          href="https://maps.app.goo.gl/twR6SVk91pJfp7eDA"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="maps-rating-bar"
+          id="mapsRatingBanner"
+          aria-label="Xem đánh giá nhà hàng Yukmi Bonga trên Google Maps"
+        >
+          <span class="maps-rating-left">
+            <span class="maps-pin-badge" aria-hidden="true">G</span>
+            <span class="maps-rating-label" data-i18n="maps_rating_label">Đánh giá Google Maps</span>
+          </span>
+          <span class="maps-rating-center">
+            <strong class="maps-score" id="mapsScoreVal">5.0</strong>
+            <span class="maps-stars" aria-label="5 trên 5 sao">★★★★★</span>
+            <span class="maps-count" id="mapsCountText">85 đánh giá</span>
+          </span>
+          <span class="maps-rating-cta">
+            <span data-i18n="maps_view_reviews">Xem đánh giá</span>
+            <span aria-hidden="true">↗</span>
+          </span>
+        </a>
+      </div>
+
       <div class="container hero-frame">
         <div class="hero-content">
           <div class="hero-seal" aria-hidden="true">
@@ -308,6 +337,10 @@
               <span aria-hidden="true">📍</span>
               <span>185 - 185A Phan Châu Trinh, Hải Châu, Đà Nẵng</span>
             </p>
+            <p class="visit-hours">
+              <span aria-hidden="true">🕒</span>
+              <span data-i18n="visit_hours">Giờ mở cửa: 11:00 – 15:00 &amp; 17:00 – 22:00 (hằng ngày)</span>
+            </p>
             <p class="visit-sub" data-i18n="visit_sub">
               Nhắn tin trực tiếp Fanpage để giữ bàn nhanh hoặc mở Google Maps để xem đường đi tới nhà hàng.
             </p>
@@ -411,6 +444,13 @@
         <a href="https://maps.app.goo.gl/twR6SVk91pJfp7eDA" target="_blank" rel="noopener noreferrer" data-i18n="footer_map">Google Maps</a>
         <a href="#top" data-i18n="back_top">Lên đầu trang ↑</a>
         <a href="#menu" data-i18n="nav_menu">Xem Menu</a>
+      </div>
+      <div class="footer-langs" aria-label="Phiên bản ngôn ngữ">
+        <a href="./index.html" data-lang-link="vi">Tiếng Việt</a>
+        <span>·</span>
+        <a href="./kr.html" data-lang-link="kr">한국어</a>
+        <span>·</span>
+        <a href="./en.html" data-lang-link="en">English</a>
       </div>
     </div>
   </footer>
