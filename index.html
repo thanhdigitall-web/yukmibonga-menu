@@ -79,13 +79,14 @@
           </p>
 
           <div class="hero-ctas">
-            <a href="#menu" class="btn btn-primary btn-lg" id="heroMenuBtn">
-              <span data-i18n="hero_cta_menu">Xem Menu Ngay</span>
+            <button type="button" class="btn btn-primary btn-lg" id="heroFlipStartBtn">
+              <span data-i18n="hero_cta_flip">Lật Menu Ngay</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </button>
+            <a href="#menu" class="btn btn-outline btn-lg" id="heroMenuBtn">
+              <span data-i18n="hero_cta_menu">Xem Danh Sách Món</span>
               <span class="btn-arrow" aria-hidden="true">↓</span>
             </a>
-            <button type="button" class="btn btn-outline btn-lg" id="heroOriginalBtn">
-              <span data-i18n="hero_cta_pages">Xem 12 Trang Menu Ảnh Gốc</span>
-            </button>
           </div>
 
           <ul class="hero-perks">
@@ -104,31 +105,71 @@
           </ul>
         </div>
 
-        <!-- Visual Signature Showcase Strip -->
-        <div class="hero-showcase" aria-label="Món nổi bật">
-          <a href="#cat-beef-lamb" class="showcase-card showcase-featured">
-            <img src="./assets/dishes/lamb-french-rack.jpg" alt="Sườn Cừu Cắt Pháp Thượng Hạng" loading="eager" />
-            <div class="showcase-overlay">
-              <span class="badge-premium">PREMIUM</span>
-              <strong>Sườn Cừu Cắt Pháp Thượng Hạng</strong>
-              <span>480,000đ (200g)</span>
+        <!-- Interactive 3D Flipbook Menu at Top of Page -->
+        <div class="hero-flipbook" id="topFlipbook" aria-label="Menu lật trang Yukmibonga">
+          <div class="flipbook-topbar">
+            <span class="flipbook-badge">
+              <span class="flipbook-dot" aria-hidden="true"></span>
+              <span data-i18n="flip_badge">MENU LẬT TRANG</span>
+            </span>
+            <div class="flipbook-meta">
+              <span class="flipbook-counter" id="flipCounter">1 / 12</span>
+              <button type="button" class="flipbook-zoom-btn" id="heroOriginalBtn" data-i18n="flip_zoom">
+                Phóng to ⛶
+              </button>
             </div>
-          </a>
-          <div class="showcase-stack">
-            <a href="#cat-beef-lamb" class="showcase-card">
-              <img src="./assets/dishes/wine-beef-rib.jpg" alt="Dẻ Sườn Bò Cao Cấp Ủ Rượu Vang" loading="eager" />
-              <div class="showcase-overlay">
-                <strong>Dẻ Sườn Bò Ủ Rượu Vang</strong>
-                <span>360,000đ (180g)</span>
+          </div>
+
+          <div class="flipbook-stage" id="flipbookStage" tabindex="0" aria-roledescription="flipbook">
+            <div class="flipbook-book" id="flipbookBook">
+              <img
+                id="flipBaseImg"
+                class="flipbook-base-img"
+                src="./assets/menu-pages/page-00-cover.jpg"
+                alt="01 · Bìa Menu (Cover)"
+              />
+              <div class="flipbook-leaf" id="flipLeaf" aria-hidden="true">
+                <div class="flipbook-face flipbook-face-front">
+                  <img id="flipFrontImg" src="./assets/menu-pages/page-00-cover.jpg" alt="" />
+                  <div class="flipbook-sheen"></div>
+                </div>
+                <div class="flipbook-face flipbook-face-back">
+                  <div class="flipbook-back-emblem">
+                    <span>육미본가</span>
+                    <small>YUKMIBONGA</small>
+                  </div>
+                </div>
               </div>
-            </a>
-            <a href="#cat-crab" class="showcase-card">
-              <img src="./assets/dishes/spicy-raw-crab.jpg" alt="Ghẹ Sống Sốt Cay Kiểu Hàn" loading="eager" />
-              <div class="showcase-overlay">
-                <strong>Ghẹ Sống Sốt Cay · 양념게장</strong>
-                <span>100,000đ / 350,000đ</span>
-              </div>
-            </a>
+
+              <button type="button" class="flip-zone flip-zone-prev" id="flipZonePrev" aria-label="Trang trước">
+                <span aria-hidden="true">‹</span>
+              </button>
+              <button type="button" class="flip-zone flip-zone-next" id="flipZoneNext" aria-label="Trang tiếp theo">
+                <span aria-hidden="true">›</span>
+              </button>
+
+              <span class="flip-corner-hint" id="flipCornerHint" data-i18n="flip_hint">Chạm để lật ↻</span>
+            </div>
+          </div>
+
+          <div class="flipbook-controls">
+            <button type="button" class="flip-nav-btn" id="flipPrevBtn" aria-label="Trang trước">
+              <span aria-hidden="true">‹</span> <span data-i18n="flip_prev">Trước</span>
+            </button>
+            <div class="flipbook-title" id="flipTitle">01 · Bìa Menu (Cover)</div>
+            <button type="button" class="flip-nav-btn" id="flipNextBtn" aria-label="Trang sau">
+              <span data-i18n="flip_next">Sau</span> <span aria-hidden="true">›</span>
+            </button>
+          </div>
+
+          <div class="flipbook-chapters" id="flipChapters" role="tablist" aria-label="Chọn nhanh trang menu">
+            <button type="button" class="flip-chap active" data-flip-to="0" data-i18n="chap_cover">01 Bìa</button>
+            <button type="button" class="flip-chap" data-flip-to="1" data-i18n="chap_salad">02 Salad Free</button>
+            <button type="button" class="flip-chap" data-flip-to="2" data-i18n="chap_beef">03 Bò &amp; Cừu</button>
+            <button type="button" class="flip-chap" data-flip-to="6" data-i18n="chap_pork">07 Đuôi Bò &amp; Heo</button>
+            <button type="button" class="flip-chap" data-flip-to="9" data-i18n="chap_crab">10 Ghẹ Cay</button>
+            <button type="button" class="flip-chap" data-flip-to="10" data-i18n="chap_sides">11 Món Phụ</button>
+            <button type="button" class="flip-chap" data-flip-to="11" data-i18n="chap_drinks">12 Đồ Uống</button>
           </div>
         </div>
       </div>

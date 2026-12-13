@@ -7,8 +7,20 @@
       nav_menu: "Xem Menu",
       hero_desc:
         "Tinh hoa thịt bò, sườn cừu & thịt heo ủ rượu vang chuẩn vị Hàn Quốc. Thưởng thức ngay quầy Salad & nước ngọt refill miễn phí khi gọi món thịt chính.",
-      hero_cta_menu: "Xem Menu Ngay",
-      hero_cta_pages: "Xem 12 Trang Menu Ảnh Gốc",
+      hero_cta_flip: "Lật Menu Ngay",
+      hero_cta_menu: "Xem Danh Sách Món",
+      flip_badge: "MENU LẬT TRANG",
+      flip_zoom: "Phóng to ⛶",
+      flip_hint: "Chạm để lật ↻",
+      flip_prev: "Trước",
+      flip_next: "Sau",
+      chap_cover: "01 Bìa",
+      chap_salad: "02 Salad Free",
+      chap_beef: "03 Bò & Cừu",
+      chap_pork: "07 Đuôi Bò & Heo",
+      chap_crab: "10 Ghẹ Cay",
+      chap_sides: "11 Món Phụ",
+      chap_drinks: "12 Đồ Uống",
       perk_1: "Thịt ủ rượu vang nhiệt độ thấp",
       perk_2: "Quầy Salad 10 món & Soda Refill miễn phí",
       perk_3: "Ghẹ sống sốt cay 500g mang về",
@@ -59,8 +71,20 @@
       nav_menu: "메뉴 보기",
       hero_desc:
         "저온 와인 숙성 소갈비살, 최고급 양갈비 프렌치랙과 한국식 양념 육류. 메인 고기 주문 시 샐러드바 및 무제한 탄산음료가 무료로 제공됩니다.",
-      hero_cta_menu: "메뉴 바로 보기",
-      hero_cta_pages: "원본 메뉴 12페이지 보기",
+      hero_cta_flip: "메뉴 바로 넘기기",
+      hero_cta_menu: "상세 메뉴 목록 보기",
+      flip_badge: "플립북 메뉴",
+      flip_zoom: "크게 보기 ⛶",
+      flip_hint: "눌러서 넘기기 ↻",
+      flip_prev: "이전",
+      flip_next: "다음",
+      chap_cover: "01 표지",
+      chap_salad: "02 샐러드바",
+      chap_beef: "03 소·양갈비",
+      chap_pork: "07 소꼬리·돼지",
+      chap_crab: "10 양념게장",
+      chap_sides: "11 사이드",
+      chap_drinks: "12 음료·주류",
       perk_1: "저온냉장 와인 숙성 프리미엄 고기",
       perk_2: "샐러드바 10종 & 무제한 탄산음료 무료",
       perk_3: "양념게장 500g 포장 판매",
@@ -111,8 +135,20 @@
       nav_menu: "View Menu",
       hero_desc:
         "Wine-aged beef cuts, New Zealand lamb French racks, and authentic Korean BBQ. Enjoy our Free Salad Bar & Free Soda Refills with any main meat order.",
-      hero_cta_menu: "View Menu Now",
-      hero_cta_pages: "View 12 Original Menu Pages",
+      hero_cta_flip: "Flip Menu Now",
+      hero_cta_menu: "Browse Dish List",
+      flip_badge: "FLIPBOOK MENU",
+      flip_zoom: "Zoom ⛶",
+      flip_hint: "Tap to flip ↻",
+      flip_prev: "Prev",
+      flip_next: "Next",
+      chap_cover: "01 Cover",
+      chap_salad: "02 Free Salad",
+      chap_beef: "03 Beef & Lamb",
+      chap_pork: "07 Oxtail & Pork",
+      chap_crab: "10 Raw Crab",
+      chap_sides: "11 Sides",
+      chap_drinks: "12 Drinks",
       perk_1: "Low-temperature wine-aged meats",
       perk_2: "Free 10-item Salad Bar & Soda Refills",
       perk_3: "Spicy Marinated Raw Crab takeout (500g)",
@@ -420,28 +456,41 @@
   ];
 
   const ORIGINAL_PAGES = [
-    { src: "./assets/menu-pages/page-00-cover.jpg", label: "01 · Bìa Menu (Cover)" },
-    { src: "./assets/menu-pages/page-01-salad-bar.jpg", label: "02 · Quầy Salad Miễn Phí" },
-    { src: "./assets/menu-pages/page-02-wine-beef-rib.jpg", label: "03 · Dẻ Sườn Bò Ủ Vang" },
-    { src: "./assets/menu-pages/page-03-garlic-soy-rib.jpg", label: "04 · Dẻ Sườn Bò Sốt Tương Tỏi" },
-    { src: "./assets/menu-pages/page-04-beef-short-plate.jpg", label: "05 · Ba Chỉ Bò Thái Mỏng" },
-    { src: "./assets/menu-pages/page-05-lamb-french-rack.jpg", label: "06 · Sườn Cừu Cắt Pháp" },
-    { src: "./assets/menu-pages/page-06-oxtail.jpg", label: "07 · Đuôi Bò Nướng" },
-    { src: "./assets/menu-pages/page-07-pork-belly.jpg", label: "08 · Ba Chỉ Heo" },
-    { src: "./assets/menu-pages/page-08-pork-neck-jowl.jpg", label: "09 · Nạc Vai & Nạc Nọng" },
-    { src: "./assets/menu-pages/page-09-spicy-raw-crab.jpg", label: "10 · Ghẹ Sống Sốt Cay" },
-    { src: "./assets/menu-pages/page-10-side-dishes.jpg", label: "11 · Món Phụ (Side Dishes)" },
-    { src: "./assets/menu-pages/page-11-drinks.jpg", label: "12 · Đồ Uống (Drinks)" }
+    { src: "./assets/menu-pages/page-00-cover.jpg", vi: "01 · Bìa Menu (Cover)", kr: "01 · 메뉴 표지 (Cover)", en: "01 · Menu Cover" },
+    { src: "./assets/menu-pages/page-01-salad-bar.jpg", vi: "02 · Quầy Salad Miễn Phí", kr: "02 · 무료 샐러드바", en: "02 · Free Salad Bar" },
+    { src: "./assets/menu-pages/page-02-wine-beef-rib.jpg", vi: "03 · Dẻ Sườn Bò Ủ Vang", kr: "03 · 와인숙성 소갈비살", en: "03 · Wine-Aged Beef Rib" },
+    { src: "./assets/menu-pages/page-03-garlic-soy-rib.jpg", vi: "04 · Dẻ Sườn Bò Sốt Tương Tỏi", kr: "04 · 마늘간장 소갈비살", en: "04 · Garlic Soy Beef Rib" },
+    { src: "./assets/menu-pages/page-04-beef-short-plate.jpg", vi: "05 · Ba Chỉ Bò Thái Mỏng", kr: "05 · 우삼겹", en: "05 · Beef Short Plate" },
+    { src: "./assets/menu-pages/page-05-lamb-french-rack.jpg", vi: "06 · Sườn Cừu Cắt Pháp", kr: "06 · 양갈비 프렌치랙", en: "06 · Lamb French Racks" },
+    { src: "./assets/menu-pages/page-06-oxtail.jpg", vi: "07 · Đuôi Bò Nướng", kr: "07 · 소꼬리 구이", en: "07 · Grilled Oxtail" },
+    { src: "./assets/menu-pages/page-07-pork-belly.jpg", vi: "08 · Ba Chỉ Heo", kr: "08 · 삼겹살", en: "08 · Pork Belly" },
+    { src: "./assets/menu-pages/page-08-pork-neck-jowl.jpg", vi: "09 · Nạc Vai & Nạc Nọng", kr: "09 · 목살 & 항정살", en: "09 · Pork Neck & Jowl" },
+    { src: "./assets/menu-pages/page-09-spicy-raw-crab.jpg", vi: "10 · Ghẹ Sống Sốt Cay", kr: "10 · 양념게장", en: "10 · Spicy Raw Crab" },
+    { src: "./assets/menu-pages/page-10-side-dishes.jpg", vi: "11 · Món Phụ (Side Dishes)", kr: "11 · 사이드 메뉴", en: "11 · Side Dishes" },
+    { src: "./assets/menu-pages/page-11-drinks.jpg", vi: "12 · Đồ Uống (Drinks)", kr: "12 · 음료 & 주류", en: "12 · Drinks" }
   ];
+
+  const pageLabel = (page) => page[currentLang] || page.vi;
 
   // State
   let currentLang = "vi";
   let activeCategory = "all";
   let searchQuery = "";
   let lightboxIndex = 0;
+  let flipIndex = 0;
+  let flipAnimTimer = null;
   const tray = new Map(); // id -> { id, name, price, priceLabel, qty }
 
   // DOM refs
+  const flipBaseImg = document.getElementById("flipBaseImg");
+  const flipFrontImg = document.getElementById("flipFrontImg");
+  const flipLeaf = document.getElementById("flipLeaf");
+  const flipCounter = document.getElementById("flipCounter");
+  const flipTitle = document.getElementById("flipTitle");
+  const flipCornerHint = document.getElementById("flipCornerHint");
+  const flipChapters = document.getElementById("flipChapters");
+  const flipbookStage = document.getElementById("flipbookStage");
+
   const menuContainer = document.getElementById("menuContainer");
   const searchInput = document.getElementById("menuSearchInput");
   const originalPagesGrid = document.getElementById("originalPagesGrid");
@@ -790,16 +839,16 @@
     originalPagesGrid.innerHTML = ORIGINAL_PAGES.map(
       (page, idx) => `
       <button type="button" class="page-thumb-btn" data-page-idx="${idx}">
-        <img src="${page.src}" alt="${page.label}" loading="lazy" />
-        <span class="page-thumb-label">${page.label}</span>
+        <img src="${page.src}" alt="${pageLabel(page)}" loading="lazy" />
+        <span class="page-thumb-label">${pageLabel(page)}</span>
       </button>
     `
     ).join("");
 
     lightboxThumbs.innerHTML = ORIGINAL_PAGES.map(
       (page, idx) => `
-      <button type="button" class="lightbox-thumb" data-lb-idx="${idx}" aria-label="${page.label}">
-        <img src="${page.src}" alt="${page.label}" />
+      <button type="button" class="lightbox-thumb" data-lb-idx="${idx}" aria-label="${pageLabel(page)}">
+        <img src="${page.src}" alt="${pageLabel(page)}" />
       </button>
     `
     ).join("");
@@ -821,10 +870,11 @@
 
   function updateLightbox() {
     const page = ORIGINAL_PAGES[lightboxIndex];
+    const lbl = pageLabel(page);
     lightboxImg.src = page.src;
-    lightboxImg.alt = page.label;
+    lightboxImg.alt = lbl;
     lightboxCounter.textContent = `${lightboxIndex + 1} / ${ORIGINAL_PAGES.length}`;
-    lightboxCaption.textContent = page.label;
+    lightboxCaption.textContent = lbl;
     lightboxThumbs.querySelectorAll(".lightbox-thumb").forEach((el, i) => {
       el.classList.toggle("active", i === lightboxIndex);
       if (i === lightboxIndex) {
@@ -900,7 +950,9 @@
       currentLang = btn.dataset.lang;
       document.querySelectorAll(".lang-btn").forEach((b) => b.classList.toggle("active", b === btn));
       applyStaticI18n();
+      updateFlipUI();
       renderMenu();
+      renderOriginalPagesStrip();
     });
   });
 
@@ -943,8 +995,127 @@
     updateLightbox();
   });
 
-  document.getElementById("openOriginalMenuBtn").addEventListener("click", () => openLightbox(0));
-  document.getElementById("heroOriginalBtn").addEventListener("click", () => openLightbox(0));
+  function preloadNeighbors(idx) {
+    const prev = ORIGINAL_PAGES[(idx - 1 + ORIGINAL_PAGES.length) % ORIGINAL_PAGES.length];
+    const next = ORIGINAL_PAGES[(idx + 1) % ORIGINAL_PAGES.length];
+    [prev, next].forEach((p) => {
+      const img = new Image();
+      img.src = p.src;
+    });
+  }
+
+  function updateFlipUI() {
+    const page = ORIGINAL_PAGES[flipIndex];
+    const lbl = pageLabel(page);
+    flipCounter.textContent = `${flipIndex + 1} / ${ORIGINAL_PAGES.length}`;
+    flipTitle.textContent = lbl;
+    flipBaseImg.alt = lbl;
+
+    if (flipCornerHint) {
+      flipCornerHint.classList.toggle("is-hidden", flipIndex !== 0);
+    }
+
+    const chapBtns = Array.from(flipChapters.querySelectorAll(".flip-chap"));
+    let activeChap = chapBtns[0];
+    chapBtns.forEach((btn) => {
+      const startIdx = Number(btn.dataset.flipTo);
+      if (flipIndex >= startIdx) activeChap = btn;
+    });
+    chapBtns.forEach((btn) => btn.classList.toggle("active", btn === activeChap));
+    preloadNeighbors(flipIndex);
+  }
+
+  function flipToPage(targetIdx, direction) {
+    const nextIdx = (targetIdx + ORIGINAL_PAGES.length) % ORIGINAL_PAGES.length;
+    if (nextIdx === flipIndex) return;
+
+    const prevIdx = flipIndex;
+    const isForward = direction ? direction === "next" : nextIdx > prevIdx;
+
+    if (flipAnimTimer) {
+      clearTimeout(flipAnimTimer);
+      flipAnimTimer = null;
+      flipLeaf.classList.remove("is-flipping-next", "is-flipping-prev");
+    }
+
+    flipIndex = nextIdx;
+    updateFlipUI();
+
+    if (isForward) {
+      flipFrontImg.src = ORIGINAL_PAGES[prevIdx].src;
+      flipBaseImg.src = ORIGINAL_PAGES[nextIdx].src;
+      void flipLeaf.offsetWidth;
+      flipLeaf.classList.add("is-flipping-next");
+      flipAnimTimer = setTimeout(() => {
+        flipLeaf.classList.remove("is-flipping-next");
+        flipAnimTimer = null;
+      }, 560);
+    } else {
+      flipBaseImg.src = ORIGINAL_PAGES[prevIdx].src;
+      flipFrontImg.src = ORIGINAL_PAGES[nextIdx].src;
+      void flipLeaf.offsetWidth;
+      flipLeaf.classList.add("is-flipping-prev");
+      flipAnimTimer = setTimeout(() => {
+        flipBaseImg.src = ORIGINAL_PAGES[nextIdx].src;
+        flipLeaf.classList.remove("is-flipping-prev");
+        flipAnimTimer = null;
+      }, 560);
+    }
+  }
+
+  document.getElementById("openOriginalMenuBtn").addEventListener("click", () => openLightbox(flipIndex));
+  document.getElementById("heroOriginalBtn").addEventListener("click", () => openLightbox(flipIndex));
+  document.getElementById("heroFlipStartBtn").addEventListener("click", () => {
+    const flipEl = document.getElementById("topFlipbook");
+    if (flipEl) {
+      flipEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+    flipToPage(flipIndex === 0 ? 1 : flipIndex + 1, "next");
+  });
+
+  document.getElementById("flipPrevBtn").addEventListener("click", () => flipToPage(flipIndex - 1, "prev"));
+  document.getElementById("flipNextBtn").addEventListener("click", () => flipToPage(flipIndex + 1, "next"));
+  document.getElementById("flipZonePrev").addEventListener("click", () => flipToPage(flipIndex - 1, "prev"));
+  document.getElementById("flipZoneNext").addEventListener("click", () => flipToPage(flipIndex + 1, "next"));
+
+  flipChapters.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-flip-to]");
+    if (!btn) return;
+    flipToPage(Number(btn.dataset.flipTo));
+  });
+
+  flipbookStage.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      flipToPage(flipIndex - 1, "prev");
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      flipToPage(flipIndex + 1, "next");
+    }
+  });
+
+  let touchStartX = null;
+  flipbookStage.addEventListener(
+    "touchstart",
+    (e) => {
+      if (e.touches.length === 1) touchStartX = e.touches[0].clientX;
+    },
+    { passive: true }
+  );
+  flipbookStage.addEventListener(
+    "touchend",
+    (e) => {
+      if (touchStartX === null || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      touchStartX = null;
+      if (Math.abs(dx) > 40) {
+        if (dx < 0) flipToPage(flipIndex + 1, "next");
+        else flipToPage(flipIndex - 1, "prev");
+      }
+    },
+    { passive: true }
+  );
+
   document.getElementById("stripOpenAllBtn").addEventListener("click", () => openLightbox(0));
   document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
   document.getElementById("lightboxBackdrop").addEventListener("click", closeLightbox);
@@ -1012,6 +1183,7 @@
 
   // Initial render
   applyStaticI18n();
+  updateFlipUI();
   renderMenu();
   renderOriginalPagesStrip();
   renderTray();
