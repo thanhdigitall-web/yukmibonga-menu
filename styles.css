@@ -127,6 +127,40 @@ body {
   filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4));
 }
 
+.xmas-snowman {
+  position: absolute;
+  pointer-events: none;
+  z-index: 8;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.45));
+}
+
+.xmas-snowman-hero {
+  width: 56px;
+  top: 10px;
+  right: 12px;
+  transform: rotate(5deg);
+}
+
+.xmas-snowman-booking {
+  width: 66px;
+  bottom: 10px;
+  right: 18px;
+  transform: rotate(-4deg);
+}
+
+@media (max-width: 768px) {
+  .xmas-snowman-hero {
+    width: 48px;
+    top: 12px;
+    right: 12px;
+  }
+  .xmas-snowman-booking {
+    width: 52px;
+    bottom: 8px;
+    right: 10px;
+  }
+}
+
 /* Warm Holiday Fairy String Lights under Sticky Header */
 .festive-lights {
   position: relative;

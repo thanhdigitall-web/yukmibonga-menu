@@ -7,8 +7,8 @@
       nav_menu: "Xem Menu",
       hero_desc:
         "Tinh hoa thịt bò, sườn cừu & thịt heo ủ rượu vang chuẩn vị Hàn Quốc. Thưởng thức ngay Lunch Menu 150,000đ hoặc gọi món thịt chính kèm Quầy Salad & nước ngọt miễn phí.",
-      hero_festive: "Giáng Sinh An Lành & Năm Mới 2027 · Đặt bàn tiệc cuối năm",
-      visit_festive: "✨ Giáng Sinh & Năm Mới 2027",
+      hero_festive: "Merry Christmas 2026 · Giáng Sinh An Lành · Đặt bàn tiệc cuối năm",
+      visit_festive: "⛄ Merry Christmas 2026",
       hero_lunch_deal: "Menu Trưa chỉ 150,000đ · Chọn 1 trong 9 món + Miễn phí Quầy Salad Bar →",
       hero_cta_flip: "Lật Menu Ngay",
       hero_cta_menu: "Xem Danh Sách Món",
@@ -98,8 +98,8 @@
       nav_menu: "메뉴 보기",
       hero_desc:
         "가성비 좋은 150,000đ 점심 특선(샐러드바 무료)부터 저온 와인 숙성 소갈비살, 양갈비 프렌치랙까지. 메인 고기 주문 시 샐러드바 & 탄산음료가 무료입니다.",
-      hero_festive: "메리 크리스마스 & 해피 뉴이어 2027 · 연말·새해 모임 예약",
-      visit_festive: "✨ 메리 크리스마스 & 2027 새해",
+      hero_festive: "Merry Christmas 2026 · 메리 크리스마스 · 연말 모임 예약",
+      visit_festive: "⛄ Merry Christmas 2026",
       hero_lunch_deal: "런치 메뉴 단돈 150,000đ · 9종 중 1개 선택 + 샐러드바 무료이용 →",
       hero_cta_flip: "메뉴 바로 넘기기",
       hero_cta_menu: "상세 메뉴 목록 보기",
@@ -189,8 +189,8 @@
       nav_menu: "View Menu",
       hero_desc:
         "Great-value 150,000đ Lunch Menu (with Free Salad Bar), wine-aged beef ribs, and New Zealand lamb French racks. Enjoy Free Salad Bar & Soda Refills with any main meat order.",
-      hero_festive: "Merry Christmas & Happy New Year 2027 · Book your festive table",
-      visit_festive: "✨ Christmas & New Year 2027",
+      hero_festive: "Merry Christmas 2026 · Book your festive BBQ table",
+      visit_festive: "⛄ Merry Christmas 2026",
       hero_lunch_deal: "Lunch Menu only 150,000đ · Choose 1 of 9 dishes + Free Salad Bar →",
       hero_cta_flip: "Flip Menu Now",
       hero_cta_menu: "Browse Dish List",
@@ -1629,21 +1629,21 @@
     let rafId = null;
 
     function buildFlakes() {
-      const count = width < 640 ? 28 : 54;
+      const count = width < 640 ? 36 : 68;
       flakes = Array.from({ length: count }, (_, i) => {
-        const layer = i % 3; // 0: far orb, 1: mid orb, 2: crystal star / gold sparkle
+        const layer = i % 3; // 0: soft far bokeh, 1: mid bokeh, 2: realistic branched dendrite / gold sparkle
         return {
           x: Math.random() * width,
           y: Math.random() * height,
-          r: layer === 0 ? 1.4 + Math.random() * 1.4 : layer === 1 ? 2.4 + Math.random() * 1.8 : 4.2 + Math.random() * 2.5,
-          vy: layer === 0 ? 0.45 + Math.random() * 0.4 : layer === 1 ? 0.75 + Math.random() * 0.6 : 1.05 + Math.random() * 0.65,
+          r: layer === 0 ? 2.2 + Math.random() * 2.0 : layer === 1 ? 3.5 + Math.random() * 2.6 : 6.0 + Math.random() * 4.5,
+          vy: layer === 0 ? 0.42 + Math.random() * 0.35 : layer === 1 ? 0.72 + Math.random() * 0.55 : 0.95 + Math.random() * 0.65,
           phase: Math.random() * Math.PI * 2,
-          sway: 0.35 + Math.random() * 0.75,
+          sway: 0.35 + Math.random() * 0.8,
           rot: Math.random() * Math.PI * 2,
-          vRot: (Math.random() - 0.5) * 0.025,
-          alpha: layer === 0 ? 0.32 + Math.random() * 0.25 : 0.52 + Math.random() * 0.34,
-          isGold: i % 7 === 0,
-          isCrystal: layer === 2 && i % 7 !== 0
+          vRot: (Math.random() - 0.5) * 0.018,
+          alpha: layer === 0 ? 0.35 + Math.random() * 0.25 : 0.6 + Math.random() * 0.32,
+          isGold: i % 11 === 0,
+          isCrystal: layer === 2 && i % 11 !== 0
         };
       });
     }
@@ -1658,21 +1658,65 @@
       buildFlakes();
     }
 
-    function drawCrystal(x, y, radius, rot, alpha) {
+    function drawSoftBokeh(x, y, radius, alpha, isGold) {
+      const grad = ctx.createRadialGradient(x, y, 0, x, y, radius);
+      if (isGold) {
+        grad.addColorStop(0, `rgba(255, 224, 140, ${alpha})`);
+        grad.addColorStop(0.5, `rgba(229, 190, 109, ${alpha * 0.45})`);
+        grad.addColorStop(1, "rgba(229, 190, 109, 0)");
+      } else {
+        grad.addColorStop(0, `rgba(255, 255, 255, ${alpha})`);
+        grad.addColorStop(0.45, `rgba(226, 244, 255, ${alpha * 0.5})`);
+        grad.addColorStop(1, "rgba(226, 244, 255, 0)");
+      }
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(x, y, radius, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function drawDendriteCrystal(x, y, radius, rot, alpha) {
       ctx.save();
       ctx.translate(x, y);
       ctx.rotate(rot);
-      ctx.strokeStyle = `rgba(255, 252, 245, ${alpha})`;
-      ctx.lineWidth = 1.1;
+
+      // Subtle icy halo behind crystal
+      const halo = ctx.createRadialGradient(0, 0, 0, 0, 0, radius * 1.15);
+      halo.addColorStop(0, `rgba(235, 248, 255, ${alpha * 0.28})`);
+      halo.addColorStop(1, "rgba(235, 248, 255, 0)");
+      ctx.fillStyle = halo;
       ctx.beginPath();
-      for (let k = 0; k < 3; k++) {
-        const a = (k * Math.PI) / 3;
-        const dx = Math.cos(a) * radius;
-        const dy = Math.sin(a) * radius;
-        ctx.moveTo(-dx, -dy);
-        ctx.lineTo(dx, dy);
+      ctx.arc(0, 0, radius * 1.15, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = `rgba(255, 253, 250, ${alpha})`;
+      ctx.lineWidth = Math.max(0.9, radius * 0.11);
+      ctx.lineCap = "round";
+
+      for (let k = 0; k < 6; k++) {
+        ctx.save();
+        ctx.rotate((k * Math.PI) / 3);
+        ctx.beginPath();
+        // Main stem
+        ctx.moveTo(0, 0);
+        ctx.lineTo(0, -radius);
+        // Inner V-branches
+        const b1Y = -radius * 0.45;
+        const b1Len = radius * 0.28;
+        ctx.moveTo(0, b1Y);
+        ctx.lineTo(-b1Len * 0.75, b1Y - b1Len * 0.65);
+        ctx.moveTo(0, b1Y);
+        ctx.lineTo(b1Len * 0.75, b1Y - b1Len * 0.65);
+        // Outer V-branches
+        const b2Y = -radius * 0.75;
+        const b2Len = radius * 0.2;
+        ctx.moveTo(0, b2Y);
+        ctx.lineTo(-b2Len * 0.75, b2Y - b2Len * 0.65);
+        ctx.moveTo(0, b2Y);
+        ctx.lineTo(b2Len * 0.75, b2Y - b2Len * 0.65);
+        ctx.stroke();
+        ctx.restore();
       }
-      ctx.stroke();
       ctx.restore();
     }
 
@@ -1691,22 +1735,17 @@
         f.x += Math.sin(tick + f.phase) * f.sway * speedScale;
         f.rot += f.vRot * speedScale;
 
-        if (f.y > height + 12) {
-          f.y = -12;
+        if (f.y > height + 16) {
+          f.y = -16;
           f.x = Math.random() * width;
         }
-        if (f.x > width + 12) f.x = -12;
-        else if (f.x < -12) f.x = width + 12;
+        if (f.x > width + 16) f.x = -16;
+        else if (f.x < -16) f.x = width + 16;
 
         if (f.isCrystal) {
-          drawCrystal(f.x, f.y, f.r, f.rot, f.alpha);
+          drawDendriteCrystal(f.x, f.y, f.r, f.rot, f.alpha);
         } else {
-          ctx.beginPath();
-          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-          ctx.fillStyle = f.isGold
-            ? `rgba(229, 190, 109, ${f.alpha})`
-            : `rgba(255, 252, 246, ${f.alpha})`;
-          ctx.fill();
+          drawSoftBokeh(f.x, f.y, f.r, f.alpha, f.isGold);
         }
       }
 
