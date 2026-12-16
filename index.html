@@ -4,7 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>YUKMIBONGA (육미본가) — Premium Fresh Meat · Korea BBQ House</title>
-  <meta name="description" content="Nhà hàng nướng Hàn Quốc Yukmi Bonga (육미본가) — Thịt bò, sườn cừu, thịt heo ủ rượu vang thượng hạng, miễn phí quầy salad & nước ngọt refill. Xem thực đơn đầy đủ chỉ với 1 click." />
+  <meta name="description" content="Nhà hàng nướng Hàn Quốc Yukmi Bonga (육미본가) — Lunch Menu chỉ 150,000đ miễn phí quầy salad, thịt bò &amp; sườn cừu ủ rượu vang thượng hạng. Đặt bàn Zalo: 0905888584." />
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <link rel="apple-touch-icon" href="./assets/favicon.png" />
   <link rel="alternate" hreflang="vi" href="./index.html" />
   <link rel="alternate" hreflang="ko" href="./kr.html" />
   <link rel="alternate" hreflang="en" href="./en.html" />
@@ -21,16 +23,8 @@
   <header class="site-header" id="top">
     <div class="container header-inner">
       <a href="#top" class="brand-lockup" aria-label="Yukmibonga Trang chủ">
-        <span class="brand-seal" aria-hidden="true">
-          <svg viewBox="0 0 120 120" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="60" cy="60" r="55" stroke="currentColor" stroke-width="4" />
-            <line x1="60" y1="7" x2="60" y2="113" stroke="currentColor" stroke-width="3" />
-            <line x1="7" y1="60" x2="113" y2="60" stroke="currentColor" stroke-width="3" />
-            <text x="33" y="47" text-anchor="middle" fill="currentColor" font-size="30" font-weight="700" font-family="'Noto Sans KR', sans-serif">육</text>
-            <text x="86" y="47" text-anchor="middle" fill="currentColor" font-size="30" font-weight="700" font-family="'Noto Sans KR', sans-serif">미</text>
-            <text x="33" y="96" text-anchor="middle" fill="currentColor" font-size="30" font-weight="700" font-family="'Noto Sans KR', sans-serif">본</text>
-            <text x="86" y="96" text-anchor="middle" fill="currentColor" font-size="30" font-weight="700" font-family="'Noto Sans KR', sans-serif">가</text>
-          </svg>
+        <span class="brand-seal">
+          <img src="./assets/logo-seal-black.png" alt="Logo Yukmibonga" width="38" height="38" class="brand-seal-img" />
         </span>
         <span class="brand-text">
           <span class="brand-kr">육미본가</span>
@@ -86,22 +80,24 @@
 
       <div class="container hero-frame">
         <div class="hero-content">
-          <div class="hero-seal" aria-hidden="true">
-            <svg viewBox="0 0 120 120" width="92" height="92" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="60" cy="60" r="55" stroke="currentColor" stroke-width="3.6" />
-              <line x1="60" y1="6" x2="60" y2="114" stroke="currentColor" stroke-width="2.6" />
-              <line x1="6" y1="60" x2="114" y2="60" stroke="currentColor" stroke-width="2.6" />
-              <text x="33" y="47" text-anchor="middle" fill="currentColor" font-size="31" font-weight="700" font-family="'Noto Sans KR', sans-serif">육</text>
-              <text x="86" y="47" text-anchor="middle" fill="currentColor" font-size="31" font-weight="700" font-family="'Noto Sans KR', sans-serif">미</text>
-              <text x="33" y="96" text-anchor="middle" fill="currentColor" font-size="31" font-weight="700" font-family="'Noto Sans KR', sans-serif">본</text>
-              <text x="86" y="96" text-anchor="middle" fill="currentColor" font-size="31" font-weight="700" font-family="'Noto Sans KR', sans-serif">가</text>
-            </svg>
+          <div class="hero-brand-row">
+            <div class="hero-logo-card">
+              <img src="./assets/logo-black.png" alt="Yukmibonga Logo" />
+            </div>
+            <div>
+              <p class="hero-kr-title">육 미 본 가</p>
+              <p class="hero-en-sub">Y U K M I B O N G A <span class="red-stamp-mini" aria-hidden="true">肉味</span></p>
+            </div>
           </div>
 
-          <p class="hero-kr-title">육 미 본 가</p>
-          <p class="hero-en-sub">Y U K M I B O N G A <span class="red-stamp-mini" aria-hidden="true">肉味</span></p>
-
           <h1 class="hero-headline">Premium Fresh Meat<br /><span>Korea BBQ House</span></h1>
+
+          <a href="#cat-lunch" class="hero-lunch-deal" id="heroLunchDeal">
+            <span class="lunch-deal-tag">LUNCH 150K</span>
+            <span class="lunch-deal-text" data-i18n="hero_lunch_deal">
+              Menu Trưa chỉ 150,000đ · Chọn 1 trong 9 món + Miễn phí Quầy Salad Bar →
+            </span>
+          </a>
 
           <p class="hero-desc" data-i18n="hero_desc">
             Tinh hoa thịt bò, sườn cừu &amp; thịt heo ủ rượu vang chuẩn vị Hàn Quốc. Thưởng thức ngay quầy Salad &amp; nước ngọt refill miễn phí khi gọi món thịt chính.
@@ -135,12 +131,21 @@
 
           <div class="hero-quick-links" aria-label="Đặt bàn và chỉ đường">
             <a
+              href="https://zalo.me/0905888584"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="quick-pill quick-pill-zalo"
+            >
+              <span aria-hidden="true">💬</span>
+              <span data-i18n="cta_book_zalo">Đặt Bàn Zalo (0905888584)</span>
+            </a>
+            <a
               href="https://www.facebook.com/profile.php?id=61593241283154"
               target="_blank"
               rel="noopener noreferrer"
               class="quick-pill quick-pill-book"
             >
-              <span aria-hidden="true">💬</span>
+              <span aria-hidden="true">📘</span>
               <span data-i18n="cta_book_fanpage">Đặt Bàn (Fanpage)</span>
             </a>
             <a
@@ -167,7 +172,7 @@
               <span data-i18n="flip_badge">MENU LẬT TRANG</span>
             </span>
             <div class="flipbook-meta">
-              <span class="flipbook-counter" id="flipCounter">1 / 12</span>
+              <span class="flipbook-counter" id="flipCounter">1 / 13</span>
               <button type="button" class="flipbook-zoom-btn" id="heroOriginalBtn" data-i18n="flip_zoom">
                 Phóng to ⛶
               </button>
@@ -185,19 +190,9 @@
                   alt=""
                 />
                 <div class="flipbook-endpaper flipbook-endpaper-front" id="flipLeftEndpaper">
-                  <div class="endpaper-seal" aria-hidden="true">
-                    <svg viewBox="0 0 120 120" width="76" height="76" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <circle cx="60" cy="60" r="55" stroke="currentColor" stroke-width="3.6" />
-                      <line x1="60" y1="6" x2="60" y2="114" stroke="currentColor" stroke-width="2.6" />
-                      <line x1="6" y1="60" x2="114" y2="60" stroke="currentColor" stroke-width="2.6" />
-                      <text x="33" y="47" text-anchor="middle" fill="currentColor" font-size="31" font-weight="700" font-family="'Noto Sans KR', sans-serif">육</text>
-                      <text x="86" y="47" text-anchor="middle" fill="currentColor" font-size="31" font-weight="700" font-family="'Noto Sans KR', sans-serif">미</text>
-                      <text x="33" y="96" text-anchor="middle" fill="currentColor" font-size="31" font-weight="700" font-family="'Noto Sans KR', sans-serif">본</text>
-                      <text x="86" y="96" text-anchor="middle" fill="currentColor" font-size="31" font-weight="700" font-family="'Noto Sans KR', sans-serif">가</text>
-                    </svg>
+                  <div class="endpaper-logo-badge">
+                    <img src="./assets/logo-black.png" alt="Logo Yukmibonga" />
                   </div>
-                  <p class="endpaper-kr">육미본가</p>
-                  <p class="endpaper-en">YUKMIBONGA</p>
                   <p class="endpaper-sub">Premium Fresh Meat · Korea BBQ House</p>
                   <span class="endpaper-cta" data-i18n="flip_open_hint">Mở trang bên phải để xem menu →</span>
                 </div>
@@ -236,8 +231,9 @@
                 <div class="flipbook-face flipbook-face-back">
                   <img id="flipLeafBackImg" src="./assets/menu-pages/page-01-salad-bar.jpg" alt="" />
                   <div class="flipbook-back-fallback hidden" id="flipLeafBackFallback">
-                    <span>육미본가</span>
-                    <small>YUKMIBONGA</small>
+                    <div class="fallback-logo-badge">
+                      <img src="./assets/logo-black.png" alt="Yukmibonga" />
+                    </div>
                   </div>
                   <div class="flipbook-sheen flipbook-sheen-back" id="flipSheenBack"></div>
                 </div>
@@ -266,12 +262,13 @@
 
           <div class="flipbook-chapters" id="flipChapters" role="tablist" aria-label="Chọn nhanh trang menu">
             <button type="button" class="flip-chap active" data-flip-to="0" data-i18n="chap_cover">01 Bìa</button>
-            <button type="button" class="flip-chap" data-flip-to="1" data-i18n="chap_salad">02 Salad Free</button>
-            <button type="button" class="flip-chap" data-flip-to="2" data-i18n="chap_beef">03 Bò &amp; Cừu</button>
-            <button type="button" class="flip-chap" data-flip-to="6" data-i18n="chap_pork">07 Đuôi Bò &amp; Heo</button>
-            <button type="button" class="flip-chap" data-flip-to="9" data-i18n="chap_crab">10 Ghẹ Cay</button>
-            <button type="button" class="flip-chap" data-flip-to="10" data-i18n="chap_sides">11 Món Phụ</button>
-            <button type="button" class="flip-chap" data-flip-to="11" data-i18n="chap_drinks">12 Đồ Uống</button>
+            <button type="button" class="flip-chap" data-flip-to="1" data-i18n="chap_lunch">02 Lunch 150K</button>
+            <button type="button" class="flip-chap" data-flip-to="2" data-i18n="chap_salad">03 Salad Free</button>
+            <button type="button" class="flip-chap" data-flip-to="3" data-i18n="chap_beef">04 Bò &amp; Cừu</button>
+            <button type="button" class="flip-chap" data-flip-to="7" data-i18n="chap_pork">08 Đuôi Bò &amp; Heo</button>
+            <button type="button" class="flip-chap" data-flip-to="10" data-i18n="chap_crab">11 Ghẹ Cay</button>
+            <button type="button" class="flip-chap" data-flip-to="11" data-i18n="chap_sides">12 Món Phụ</button>
+            <button type="button" class="flip-chap" data-flip-to="12" data-i18n="chap_drinks">13 Đồ Uống</button>
           </div>
         </div>
       </div>
@@ -300,6 +297,7 @@
           <!-- 1-Click Category Filter Tabs -->
           <div class="category-tabs" role="tablist" aria-label="Danh mục món ăn">
             <button type="button" class="cat-tab active" data-category="all" data-i18n="tab_all">Tất cả</button>
+            <button type="button" class="cat-tab cat-tab-deal" data-category="lunch" data-i18n="tab_lunch">Lunch 150K</button>
             <button type="button" class="cat-tab" data-category="beef-lamb" data-i18n="tab_beef_lamb">Bò &amp; Cừu Cao Cấp</button>
             <button type="button" class="cat-tab" data-category="oxtail-pork" data-i18n="tab_oxtail_pork">Đuôi Bò &amp; Thịt Heo</button>
             <button type="button" class="cat-tab" data-category="crab" data-i18n="tab_crab">Ghẹ Sốt Cay</button>
@@ -347,10 +345,19 @@
           </div>
           <div class="visit-actions">
             <a
-              href="https://www.facebook.com/profile.php?id=61593241283154"
+              href="https://zalo.me/0905888584"
               target="_blank"
               rel="noopener noreferrer"
               class="btn btn-primary btn-lg"
+            >
+              <span data-i18n="visit_btn_zalo">Đặt Bàn Zalo (0905888584)</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a
+              href="https://www.facebook.com/profile.php?id=61593241283154"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline btn-lg"
             >
               <span data-i18n="visit_btn_book">Đặt Bàn Qua Fanpage</span>
               <span aria-hidden="true">↗</span>
@@ -429,17 +436,20 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <span class="brand-kr">육미본가</span>
+        <div class="footer-logo-badge">
+          <img src="./assets/logo-black.png" alt="Yukmibonga Logo" />
+        </div>
         <span class="brand-en">YUKMIBONGA · Premium Fresh Meat · Korea BBQ House</span>
       </div>
       <p class="footer-contact">
-        185 - 185A Phan Châu Trinh, Hải Châu, Đà Nẵng · Hotline: <a href="tel:0905888584">090 588 85 84</a>
+        185 - 185A Phan Châu Trinh, Hải Châu, Đà Nẵng · Hotline / Zalo: <a href="tel:0905888584">090 588 85 84</a>
       </p>
       <p class="footer-vat" data-i18n="vat_full">
         Giá tại Yukmibonga chưa bao gồm thuế VAT. Rất mong quý khách thông cảm. Xin cảm ơn!
       </p>
       <p class="footer-vat-en">Prices do not include VAT. Thank you for your understanding!</p>
       <div class="footer-links">
+        <a href="https://zalo.me/0905888584" target="_blank" rel="noopener noreferrer" data-i18n="footer_zalo">Zalo Đặt Bàn (0905888584)</a>
         <a href="https://www.facebook.com/profile.php?id=61593241283154" target="_blank" rel="noopener noreferrer" data-i18n="footer_fanpage">Fanpage Đặt Bàn</a>
         <a href="https://maps.app.goo.gl/twR6SVk91pJfp7eDA" target="_blank" rel="noopener noreferrer" data-i18n="footer_map">Google Maps</a>
         <a href="#top" data-i18n="back_top">Lên đầu trang ↑</a>

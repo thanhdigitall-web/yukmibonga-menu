@@ -6,7 +6,8 @@
       nav_original: "Ảnh Menu Gốc",
       nav_menu: "Xem Menu",
       hero_desc:
-        "Tinh hoa thịt bò, sườn cừu & thịt heo ủ rượu vang chuẩn vị Hàn Quốc. Thưởng thức ngay quầy Salad & nước ngọt refill miễn phí khi gọi món thịt chính.",
+        "Tinh hoa thịt bò, sườn cừu & thịt heo ủ rượu vang chuẩn vị Hàn Quốc. Thưởng thức ngay Lunch Menu 150,000đ hoặc gọi món thịt chính kèm Quầy Salad & nước ngọt miễn phí.",
+      hero_lunch_deal: "Menu Trưa chỉ 150,000đ · Chọn 1 trong 9 món + Miễn phí Quầy Salad Bar →",
       hero_cta_flip: "Lật Menu Ngay",
       hero_cta_menu: "Xem Danh Sách Món",
       flip_badge: "MENU LẬT TRANG",
@@ -17,12 +18,13 @@
       flip_prev: "Trước",
       flip_next: "Sau",
       chap_cover: "01 Bìa",
-      chap_salad: "02 Salad Free",
-      chap_beef: "03 Bò & Cừu",
-      chap_pork: "07 Đuôi Bò & Heo",
-      chap_crab: "10 Ghẹ Cay",
-      chap_sides: "11 Món Phụ",
-      chap_drinks: "12 Đồ Uống",
+      chap_lunch: "02 Lunch 150K",
+      chap_salad: "03 Salad Free",
+      chap_beef: "04 Bò & Cừu",
+      chap_pork: "08 Đuôi Bò & Heo",
+      chap_crab: "11 Ghẹ Cay",
+      chap_sides: "12 Món Phụ",
+      chap_drinks: "13 Đồ Uống",
       perk_1: "Thịt ủ rượu vang nhiệt độ thấp",
       perk_2: "Quầy Salad 10 món & Soda Refill miễn phí",
       perk_3: "Ghẹ sống sốt cay 500g mang về",
@@ -30,19 +32,23 @@
       maps_view_reviews: "Xem đánh giá",
       maps_reviews_unit: "đánh giá",
       visit_hours: "Giờ mở cửa: 11:00 – 15:00 & 17:00 – 22:00 (hằng ngày)",
+      cta_book_zalo: "Đặt Bàn Zalo (0905888584)",
       cta_book_fanpage: "Đặt Bàn (Fanpage)",
       cta_google_map: "Chỉ Đường (Google Maps)",
       visit_eyebrow: "ĐẶT BÀN & CHỈ ĐƯỜNG",
       visit_title: "Đặt Bàn Tại Yukmi Bonga BBQ Đà Nẵng",
-      visit_sub: "Nhắn tin trực tiếp Fanpage để giữ bàn nhanh hoặc mở Google Maps để xem đường đi tới nhà hàng.",
+      visit_sub: "Nhắn Zalo 0905888584 hoặc Fanpage để giữ bàn nhanh, hoặc mở Google Maps để xem đường đi tới nhà hàng.",
+      visit_btn_zalo: "Đặt Bàn Zalo (0905888584)",
       visit_btn_book: "Đặt Bàn Qua Fanpage",
       visit_btn_map: "Xem Đường Đi (Google Maps)",
+      footer_zalo: "Zalo Đặt Bàn (0905888584)",
       footer_fanpage: "Fanpage Đặt Bàn",
       footer_map: "Google Maps",
       menu_eyebrow: "THỰC ĐƠN CHÍNH THỨC",
       menu_title: "Menu Yukmibonga",
-      search_placeholder: "Tìm món ăn (VD: sườn bò, ba chỉ, mỳ lạnh...)",
+      search_placeholder: "Tìm món ăn (VD: cơm trưa, sườn bò, mỳ lạnh...)",
       tab_all: "Tất cả",
+      tab_lunch: "Lunch 150K",
       tab_beef_lamb: "Bò & Cừu Cao Cấp",
       tab_oxtail_pork: "Đuôi Bò & Thịt Heo",
       tab_crab: "Ghẹ Sốt Cay",
@@ -66,6 +72,10 @@
       add_btn: "+ Chọn món",
       sold_out: "Tạm hết",
       empty_search: "Không tìm thấy món phù hợp. Thử từ khóa khác hoặc bấm \"Tất cả\".",
+      cat_lunch: "Lunch Menu · Chỉ 150,000đ",
+      cat_lunch_sub: "Chọn 1 trong 9 món trưa · Miễn phí sử dụng Quầy Salad khi gọi Món Trưa",
+      lunch_choose_1: "Chọn 1 trong các món · 150,000đ",
+      lunch_free_salad: "Miễn phí sử dụng Quầy Salad khi gọi Món Trưa · 샐러드 바 무료이용",
       cat_beef_lamb: "Thịt Bò & Sườn Cừu Cao Cấp",
       cat_beef_lamb_sub: "Tuyển chọn thịt bò & sườn cừu New Zealand ủ vang hoặc sốt bí truyền",
       cat_oxtail_pork: "Đuôi Bò & Thịt Heo Nướng",
@@ -85,7 +95,8 @@
       nav_original: "원본 메뉴판",
       nav_menu: "메뉴 보기",
       hero_desc:
-        "저온 와인 숙성 소갈비살, 최고급 양갈비 프렌치랙과 한국식 양념 육류. 메인 고기 주문 시 샐러드바 및 무제한 탄산음료가 무료로 제공됩니다.",
+        "가성비 좋은 150,000đ 점심 특선(샐러드바 무료)부터 저온 와인 숙성 소갈비살, 양갈비 프렌치랙까지. 메인 고기 주문 시 샐러드바 & 탄산음료가 무료입니다.",
+      hero_lunch_deal: "런치 메뉴 단돈 150,000đ · 9종 중 1개 선택 + 샐러드바 무료이용 →",
       hero_cta_flip: "메뉴 바로 넘기기",
       hero_cta_menu: "상세 메뉴 목록 보기",
       flip_badge: "플립북 메뉴",
@@ -96,12 +107,13 @@
       flip_prev: "이전",
       flip_next: "다음",
       chap_cover: "01 표지",
-      chap_salad: "02 샐러드바",
-      chap_beef: "03 소·양갈비",
-      chap_pork: "07 소꼬리·돼지",
-      chap_crab: "10 양념게장",
-      chap_sides: "11 사이드",
-      chap_drinks: "12 음료·주류",
+      chap_lunch: "02 런치 150K",
+      chap_salad: "03 샐러드바",
+      chap_beef: "04 소·양갈비",
+      chap_pork: "08 소꼬리·돼지",
+      chap_crab: "11 양념게장",
+      chap_sides: "12 사이드",
+      chap_drinks: "13 음료·주류",
       perk_1: "저온냉장 와인 숙성 프리미엄 고기",
       perk_2: "샐러드바 10종 & 무제한 탄산음료 무료",
       perk_3: "양념게장 500g 포장 판매",
@@ -109,19 +121,23 @@
       maps_view_reviews: "리뷰 보기",
       maps_reviews_unit: "개 리뷰",
       visit_hours: "영업시간: 매일 11:00 – 15:00 & 17:00 – 22:00",
+      cta_book_zalo: "Zalo 예약 (0905888584)",
       cta_book_fanpage: "예약하기 (페이스북)",
       cta_google_map: "오시는 길 (구글 지도)",
       visit_eyebrow: "RESERVATION & DIRECTIONS",
       visit_title: "육미본가 다낭 테이블 예약 및 위치",
-      visit_sub: "페이스북 메시지로 간편하게 테이블을 예약하거나 구글 지도에서 매장 위치를 확인하세요.",
+      visit_sub: "Zalo(0905888584) 또는 페이스북 메시지로 빠르게 예약하거나 구글 지도에서 위치를 확인하세요.",
+      visit_btn_zalo: "Zalo 예약 (0905888584)",
       visit_btn_book: "페이스북으로 예약",
       visit_btn_map: "구글 지도 열기",
+      footer_zalo: "Zalo 예약 (0905888584)",
       footer_fanpage: "페이스북 예약",
       footer_map: "구글 지도",
       menu_eyebrow: "OFFICIAL MENU",
       menu_title: "육미본가 메뉴",
-      search_placeholder: "메뉴 검색 (예: 갈비살, 삼겹살, 냉면...)",
+      search_placeholder: "메뉴 검색 (예: 점심, 갈비살, 냉면...)",
       tab_all: "전체",
+      tab_lunch: "런치 150K",
       tab_beef_lamb: "소고기 & 양갈비",
       tab_oxtail_pork: "소꼬리 & 돼지고기",
       tab_crab: "양념게장",
@@ -145,6 +161,10 @@
       add_btn: "+ 담기",
       sold_out: "품절 (SOLD OUT)",
       empty_search: "검색 결과가 없습니다. 다른 키워드를 입력하거나 '전체'를 눌러주세요.",
+      cat_lunch: "런치 메뉴 · 단돈 150,000đ",
+      cat_lunch_sub: "9종 중 1개 선택 · 점심메뉴 주문 시 샐러드 바 무료이용",
+      lunch_choose_1: "1개 선택 · 150,000đ",
+      lunch_free_salad: "점심메뉴 주문 시 샐러드 바 무료이용",
       cat_beef_lamb: "프리미엄 소고기 & 양갈비",
       cat_beef_lamb_sub: "와인 저온 숙성 소갈비살, 우삼겹 & 뉴질랜드산 프렌치랙",
       cat_oxtail_pork: "소꼬리 & 돼지고기 구이",
@@ -164,7 +184,8 @@
       nav_original: "Original Pages",
       nav_menu: "View Menu",
       hero_desc:
-        "Wine-aged beef cuts, New Zealand lamb French racks, and authentic Korean BBQ. Enjoy our Free Salad Bar & Free Soda Refills with any main meat order.",
+        "Great-value 150,000đ Lunch Menu (with Free Salad Bar), wine-aged beef ribs, and New Zealand lamb French racks. Enjoy Free Salad Bar & Soda Refills with any main meat order.",
+      hero_lunch_deal: "Lunch Menu only 150,000đ · Choose 1 of 9 dishes + Free Salad Bar →",
       hero_cta_flip: "Flip Menu Now",
       hero_cta_menu: "Browse Dish List",
       flip_badge: "FLIPBOOK MENU",
@@ -175,12 +196,13 @@
       flip_prev: "Prev",
       flip_next: "Next",
       chap_cover: "01 Cover",
-      chap_salad: "02 Free Salad",
-      chap_beef: "03 Beef & Lamb",
-      chap_pork: "07 Oxtail & Pork",
-      chap_crab: "10 Raw Crab",
-      chap_sides: "11 Sides",
-      chap_drinks: "12 Drinks",
+      chap_lunch: "02 Lunch 150K",
+      chap_salad: "03 Free Salad",
+      chap_beef: "04 Beef & Lamb",
+      chap_pork: "08 Oxtail & Pork",
+      chap_crab: "11 Raw Crab",
+      chap_sides: "12 Sides",
+      chap_drinks: "13 Drinks",
       perk_1: "Low-temperature wine-aged meats",
       perk_2: "Free 10-item Salad Bar & Soda Refills",
       perk_3: "Spicy Marinated Raw Crab takeout (500g)",
@@ -188,19 +210,23 @@
       maps_view_reviews: "Read reviews",
       maps_reviews_unit: "reviews",
       visit_hours: "Open daily: 11:00 – 15:00 & 17:00 – 22:00",
+      cta_book_zalo: "Book via Zalo (0905888584)",
       cta_book_fanpage: "Book Table (Fanpage)",
       cta_google_map: "Directions (Google Maps)",
       visit_eyebrow: "RESERVATIONS & DIRECTIONS",
       visit_title: "Book a Table at Yukmi Bonga BBQ Da Nang",
-      visit_sub: "Message our Facebook Fanpage to reserve your table or open Google Maps for directions.",
+      visit_sub: "Message Zalo (0905888584) or our Facebook Fanpage to reserve your table, or open Google Maps for directions.",
+      visit_btn_zalo: "Book via Zalo (0905888584)",
       visit_btn_book: "Book via Fanpage",
       visit_btn_map: "Open Google Maps",
+      footer_zalo: "Zalo Booking (0905888584)",
       footer_fanpage: "Fanpage Booking",
       footer_map: "Google Maps",
       menu_eyebrow: "OFFICIAL MENU",
       menu_title: "Yukmibonga Menu",
-      search_placeholder: "Search dishes (rib, pork, noodles...)",
+      search_placeholder: "Search dishes (lunch, rib, noodles...)",
       tab_all: "All",
+      tab_lunch: "Lunch 150K",
       tab_beef_lamb: "Beef & Lamb",
       tab_oxtail_pork: "Oxtail & Pork",
       tab_crab: "Spicy Raw Crab",
@@ -224,6 +250,10 @@
       add_btn: "+ Add",
       sold_out: "SOLD OUT",
       empty_search: "No matching dishes found. Try another keyword or click \"All\".",
+      cat_lunch: "Lunch Menu · Only 150,000đ",
+      cat_lunch_sub: "Choose 1 of 9 dishes · Free Salad Bar with any Lunch Menu",
+      lunch_choose_1: "Choose 1 · 150,000đ",
+      lunch_free_salad: "Free Salad Bar with any Lunch Menu",
       cat_beef_lamb: "Premium Beef & Lamb Cuts",
       cat_beef_lamb_sub: "Low-temperature wine-aged beef & prime New Zealand lamb racks",
       cat_oxtail_pork: "Oxtail & Pork BBQ",
@@ -500,19 +530,32 @@
     { id: "drink-sapporo", image: "./assets/dishes/drink-sapporo.jpg", vi: "Sapporo Draft", kr: "삿포로 생맥주", en: "Sapporo Draft", sub: "Draft Beer", price: 50000, priceLabel: "50,000đ" }
   ];
 
+  const LUNCH_MENU = [
+    { id: "lunch-flying-fish-roe", image: "./assets/dishes/lunch-flying-fish-roe.jpg", kr: "돌솥 날치알밥", vi: "Cơm Trộn Trứng Cá Chuồn Nồi Đá", en: "Hot Stone Pot Rice with Flying Fish Roe", price: 150000 },
+    { id: "lunch-bulgogi-bibimbap", image: "./assets/dishes/lunch-bulgogi-bibimbap.jpg", kr: "돌솥 불고기 비빔밥", vi: "Cơm Trộn Bulgogi Nồi Đá", en: "Hot Stone Pot Bulgogi Bibimbap", price: 150000 },
+    { id: "lunch-spicy-pork", image: "./assets/dishes/lunch-spicy-pork.jpg", kr: "돌솥 제육 덮밥", vi: "Cơm Thịt Heo Xào Cay", en: "Hot Stone Spicy Pork Rice", price: 150000 },
+    { id: "lunch-teriyaki-chicken", image: "./assets/dishes/lunch-teriyaki-chicken.jpg", kr: "돌솥 데리야키 치킨덮밥", vi: "Cơm Gà Teriyaki Nồi Đá Nóng", en: "Hot Stone Teriyaki Chicken Rice", price: 150000 },
+    { id: "lunch-tuna-mayo", image: "./assets/dishes/lunch-tuna-mayo.jpg", kr: "돌솥 김치참치마요", vi: "Cơm Cá Ngừ Kimchi Sốt Mayo Thố Đá", en: "Hot Stone Kimchi Tuna Mayo Rice", price: 150000 },
+    { id: "lunch-seafood-ramen", image: "./assets/dishes/lunch-seafood-ramen.jpg", kr: "해물라면", vi: "Mì hải sản cay", en: "Spicy seafood ramen", price: 150000 },
+    { id: "lunch-mul-naengmyeon", image: "./assets/dishes/lunch-mul-naengmyeon.jpg", kr: "물냉면", vi: "Mỳ Lạnh Nước", en: "Cold Buckwheat Noodles", price: 150000 },
+    { id: "lunch-bibim-naengmyeon", image: "./assets/dishes/lunch-bibim-naengmyeon.jpg", kr: "비빔냉면", vi: "Mỳ Lạnh Trộn Cay", en: "Spicy Cold Buckwheat Noodles", price: 150000 },
+    { id: "lunch-kimchi-noodles", image: "./assets/dishes/lunch-kimchi-noodles.jpg", kr: "김치말이 국수", vi: "Mỳ Nước Kimchi Lạnh", en: "Cold Noodles in Kimchi Broth", price: 150000 }
+  ];
+
   const ORIGINAL_PAGES = [
     { src: "./assets/menu-pages/page-00-cover.jpg", vi: "01 · Bìa Menu (Cover)", kr: "01 · 메뉴 표지 (Cover)", en: "01 · Menu Cover" },
-    { src: "./assets/menu-pages/page-01-salad-bar.jpg", vi: "02 · Quầy Salad Miễn Phí", kr: "02 · 무료 샐러드바", en: "02 · Free Salad Bar" },
-    { src: "./assets/menu-pages/page-02-wine-beef-rib.jpg", vi: "03 · Dẻ Sườn Bò Ủ Vang", kr: "03 · 와인숙성 소갈비살", en: "03 · Wine-Aged Beef Rib" },
-    { src: "./assets/menu-pages/page-03-garlic-soy-rib.jpg", vi: "04 · Dẻ Sườn Bò Sốt Tương Tỏi", kr: "04 · 마늘간장 소갈비살", en: "04 · Garlic Soy Beef Rib" },
-    { src: "./assets/menu-pages/page-04-beef-short-plate.jpg", vi: "05 · Ba Chỉ Bò Thái Mỏng", kr: "05 · 우삼겹", en: "05 · Beef Short Plate" },
-    { src: "./assets/menu-pages/page-05-lamb-french-rack.jpg", vi: "06 · Sườn Cừu Cắt Pháp", kr: "06 · 양갈비 프렌치랙", en: "06 · Lamb French Racks" },
-    { src: "./assets/menu-pages/page-06-oxtail.jpg", vi: "07 · Đuôi Bò Nướng", kr: "07 · 소꼬리 구이", en: "07 · Grilled Oxtail" },
-    { src: "./assets/menu-pages/page-07-pork-belly.jpg", vi: "08 · Ba Chỉ Heo", kr: "08 · 삼겹살", en: "08 · Pork Belly" },
-    { src: "./assets/menu-pages/page-08-pork-neck-jowl.jpg", vi: "09 · Nạc Vai & Nạc Nọng", kr: "09 · 목살 & 항정살", en: "09 · Pork Neck & Jowl" },
-    { src: "./assets/menu-pages/page-09-spicy-raw-crab.jpg", vi: "10 · Ghẹ Sống Sốt Cay", kr: "10 · 양념게장", en: "10 · Spicy Raw Crab" },
-    { src: "./assets/menu-pages/page-10-side-dishes.jpg", vi: "11 · Món Phụ (Side Dishes)", kr: "11 · 사이드 메뉴", en: "11 · Side Dishes" },
-    { src: "./assets/menu-pages/page-11-drinks.jpg", vi: "12 · Đồ Uống (Drinks)", kr: "12 · 음료 & 주류", en: "12 · Drinks" }
+    { src: "./assets/menu-pages/page-lunch-menu.jpg", vi: "02 · Lunch Menu 150,000đ", kr: "02 · 런치 메뉴 150,000đ", en: "02 · Lunch Menu 150,000đ" },
+    { src: "./assets/menu-pages/page-01-salad-bar.jpg", vi: "03 · Quầy Salad Miễn Phí", kr: "03 · 무료 샐러드바", en: "03 · Free Salad Bar" },
+    { src: "./assets/menu-pages/page-02-wine-beef-rib.jpg", vi: "04 · Dẻ Sườn Bò Ủ Vang", kr: "04 · 와인숙성 소갈비살", en: "04 · Wine-Aged Beef Rib" },
+    { src: "./assets/menu-pages/page-03-garlic-soy-rib.jpg", vi: "05 · Dẻ Sườn Bò Sốt Tương Tỏi", kr: "05 · 마늘간장 소갈비살", en: "05 · Garlic Soy Beef Rib" },
+    { src: "./assets/menu-pages/page-04-beef-short-plate.jpg", vi: "06 · Ba Chỉ Bò Thái Mỏng", kr: "06 · 우삼겹", en: "06 · Beef Short Plate" },
+    { src: "./assets/menu-pages/page-05-lamb-french-rack.jpg", vi: "07 · Sườn Cừu Cắt Pháp", kr: "07 · 양갈비 프렌치랙", en: "07 · Lamb French Racks" },
+    { src: "./assets/menu-pages/page-06-oxtail.jpg", vi: "08 · Đuôi Bò Nướng", kr: "08 · 소꼬리 구이", en: "08 · Grilled Oxtail" },
+    { src: "./assets/menu-pages/page-07-pork-belly.jpg", vi: "09 · Ba Chỉ Heo", kr: "09 · 삼겹살", en: "09 · Pork Belly" },
+    { src: "./assets/menu-pages/page-08-pork-neck-jowl.jpg", vi: "10 · Nạc Vai & Nạc Nọng", kr: "10 · 목살 & 항정살", en: "10 · Pork Neck & Jowl" },
+    { src: "./assets/menu-pages/page-09-spicy-raw-crab.jpg", vi: "11 · Ghẹ Sống Sốt Cay", kr: "11 · 양념게장", en: "11 · Spicy Raw Crab" },
+    { src: "./assets/menu-pages/page-10-side-dishes.jpg", vi: "12 · Món Phụ (Side Dishes)", kr: "12 · 사이드 메뉴", en: "12 · Side Dishes" },
+    { src: "./assets/menu-pages/page-11-drinks.jpg", vi: "13 · Đồ Uống (Drinks)", kr: "13 · 음료 & 주류", en: "13 · Drinks" }
   ];
 
   const pageLabel = (page) => page[currentLang] || page.vi;
@@ -858,8 +901,64 @@
     `;
   }
 
+  function renderLunchSection() {
+    const filtered = LUNCH_MENU.filter((item) => matchesSearch([item.vi, item.kr, item.en, "lunch", "trưa", "150"]));
+    if (!filtered.length) return "";
+
+    const cardsHtml = filtered
+      .map(
+        (item) => `
+        <article class="lunch-card">
+          <div class="lunch-thumb">
+            <img src="${item.image}" alt="${item.vi}" loading="lazy" />
+          </div>
+          <div class="lunch-info">
+            <div class="dish-kr">${dishSecondary(item)}</div>
+            <h4>${dishName(item)}</h4>
+            <button
+              type="button"
+              class="btn-add"
+              data-add-id="${item.id}"
+              data-add-name="${escapeAttr("Lunch: " + dishName(item))}"
+              data-add-price="${item.price}"
+            >
+              ${t("add_btn")} · 150,000đ
+            </button>
+          </div>
+        </article>
+      `
+      )
+      .join("");
+
+    return `
+      <section class="menu-group" id="cat-lunch">
+        <div class="lunch-banner">
+          <div class="lunch-banner-head">
+            <div>
+              <h3 class="menu-group-title">${t("cat_lunch")} <span class="menu-group-kr">점심 메뉴</span></h3>
+              <p class="menu-group-sub">${t("cat_lunch_sub")}</p>
+            </div>
+            <div class="lunch-price-badge">
+              <strong>150,000đ</strong>
+              <span>${t("lunch_choose_1")}</span>
+            </div>
+          </div>
+          <div class="lunch-grid">${cardsHtml}</div>
+          <div class="lunch-footer-bar">
+            <span class="lunch-free-note">${t("lunch_free_salad")}</span>
+            <span class="free-pill">FREE SALAD BAR</span>
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
   function renderMenu() {
     const sections = [];
+
+    if (activeCategory === "all" || activeCategory === "lunch") {
+      sections.push(renderLunchSection());
+    }
 
     if (activeCategory === "all" || activeCategory === "beef-lamb") {
       sections.push(
@@ -1125,7 +1224,6 @@
       return { left: null, right: pos };
     }
     if (pos === 0) return { left: null, right: 0 };
-    if (pos === 6) return { left: 11, right: null };
     return { left: pos * 2 - 1, right: pos * 2 };
   }
 
@@ -1414,7 +1512,7 @@
     if (nowSpread !== wasSpreadMode) {
       if (flipAnimTimer) finishLeafTurn(flipPos);
       const lead = wasSpreadMode
-        ? (flipPos === 0 ? 0 : flipPos === 6 ? 11 : flipPos * 2 - 1)
+        ? (flipPos === 0 ? 0 : flipPos * 2 - 1)
         : flipPos;
       wasSpreadMode = nowSpread;
       flipPos = pageToPos(lead);
@@ -1425,6 +1523,14 @@
 
   document.getElementById("openOriginalMenuBtn").addEventListener("click", () => openLightbox(currentLeadPageIndex()));
   document.getElementById("heroOriginalBtn").addEventListener("click", () => openLightbox(currentLeadPageIndex()));
+  const heroLunchDeal = document.getElementById("heroLunchDeal");
+  if (heroLunchDeal) {
+    heroLunchDeal.addEventListener("click", () => {
+      activeCategory = "lunch";
+      document.querySelectorAll(".cat-tab").forEach((b) => b.classList.toggle("active", b.dataset.category === "lunch"));
+      renderMenu();
+    });
+  }
   document.getElementById("heroFlipStartBtn").addEventListener("click", () => {
     const flipEl = document.getElementById("topFlipbook");
     if (flipEl) {
