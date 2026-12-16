@@ -369,24 +369,6 @@
       }
     },
     {
-      id: "oxtail-wine",
-      category: "oxtail-pork",
-      image: "./assets/dishes/oxtail-wine.jpg",
-      badge: "SOLD OUT",
-      soldOut: true,
-      price: 350000,
-      priceLabel: "350,000đ",
-      weight: "(180g)",
-      kr: "와인숙성 소꼬리",
-      vi: "Đuôi bò sốt rượu vang nướng",
-      en: "Wine-Marinated Grilled Oxtail",
-      desc: {
-        vi: "Món ăn thượng hạng từ đuôi bò giàu collagen, được nướng trực tiếp trên lửa than, hòa quyện cùng hương thơm khói đặc trưng và vị ngọt tự nhiên.",
-        kr: "콜라겐이 풍부한 소꼬리를 와인에 숙성하여 숯불에 직화로 구워낸 프리미엄 요리입니다. (품절)",
-        en: "A premium delicacy featuring deeply flavorful, collagen-rich ox tail, grilled over an open flame for a smoky finish."
-      }
-    },
-    {
       id: "pork-belly-wine",
       category: "oxtail-pork",
       image: "./assets/dishes/pork-belly-wine.jpg",
@@ -556,7 +538,7 @@
     { src: "./assets/menu-pages/page-03-garlic-soy-rib.jpg", vi: "05 · Dẻ Sườn Bò Sốt Tương Tỏi", kr: "05 · 마늘간장 소갈비살", en: "05 · Garlic Soy Beef Rib" },
     { src: "./assets/menu-pages/page-04-beef-short-plate.jpg", vi: "06 · Ba Chỉ Bò Thái Mỏng", kr: "06 · 우삼겹", en: "06 · Beef Short Plate" },
     { src: "./assets/menu-pages/page-05-lamb-french-rack.jpg", vi: "07 · Sườn Cừu Cắt Pháp", kr: "07 · 양갈비 프렌치랙", en: "07 · Lamb French Racks" },
-    { src: "./assets/menu-pages/page-06-oxtail.jpg", vi: "08 · Đuôi Bò Nướng", kr: "08 · 소꼬리 구이", en: "08 · Grilled Oxtail" },
+    { src: "./assets/menu-pages/page-06-oxtail.jpg?v=2", vi: "08 · Đuôi Bò Nướng", kr: "08 · 소꼬리 구이", en: "08 · Grilled Oxtail" },
     { src: "./assets/menu-pages/page-07-pork-belly.jpg", vi: "09 · Ba Chỉ Heo", kr: "09 · 삼겹살", en: "09 · Pork Belly" },
     { src: "./assets/menu-pages/page-08-pork-neck-jowl.jpg", vi: "10 · Nạc Vai & Nạc Nọng", kr: "10 · 목살 & 항정살", en: "10 · Pork Neck & Jowl" },
     { src: "./assets/menu-pages/page-09-spicy-raw-crab.jpg", vi: "11 · Ghẹ Sống Sốt Cay", kr: "11 · 양념게장", en: "11 · Spicy Raw Crab" },
