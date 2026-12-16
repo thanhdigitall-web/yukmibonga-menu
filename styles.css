@@ -68,59 +68,63 @@ body {
     linear-gradient(180deg, #13221f 0%, #0f1917 55%, #0d1513 100%);
 }
 
-/* Christmas & New Year 2027 Subtle Snowfall */
-.festive-snow {
+/* Multi-layer Lively Christmas & New Year 2027 Snow Canvas */
+.snow-canvas {
   position: fixed;
   inset: 0;
-  z-index: 45;
+  width: 100%;
+  height: 100%;
+  z-index: 46;
   pointer-events: none;
-  overflow: hidden;
 }
 
-.festive-snow span {
+/* SVG Santa Hats & Holly Accents */
+.has-santa-hat {
+  position: relative;
+}
+
+.santa-hat {
   position: absolute;
-  top: -8%;
-  color: rgba(255, 250, 240, 0.55);
-  font-size: 0.78rem;
-  user-select: none;
-  animation: festiveFall linear infinite;
+  pointer-events: none;
+  z-index: 9;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.45));
 }
 
-.festive-snow span:nth-child(3n) {
-  color: rgba(212, 168, 83, 0.52);
-  font-size: 0.65rem;
+.santa-hat-header {
+  width: 24px;
+  top: -9px;
+  right: -7px;
+  transform: rotate(18deg);
 }
 
-.festive-snow span:nth-child(1)  { left: 4%;  animation-duration: 14s; animation-delay: 0s; }
-.festive-snow span:nth-child(2)  { left: 11%; animation-duration: 18s; animation-delay: -4s; }
-.festive-snow span:nth-child(3)  { left: 19%; animation-duration: 13s; animation-delay: -7s; }
-.festive-snow span:nth-child(4)  { left: 27%; animation-duration: 19s; animation-delay: -2s; }
-.festive-snow span:nth-child(5)  { left: 35%; animation-duration: 15s; animation-delay: -9s; }
-.festive-snow span:nth-child(6)  { left: 43%; animation-duration: 17s; animation-delay: -5s; }
-.festive-snow span:nth-child(7)  { left: 52%; animation-duration: 12s; animation-delay: -1s; }
-.festive-snow span:nth-child(8)  { left: 60%; animation-duration: 20s; animation-delay: -8s; }
-.festive-snow span:nth-child(9)  { left: 68%; animation-duration: 14s; animation-delay: -3s; }
-.festive-snow span:nth-child(10) { left: 75%; animation-duration: 16s; animation-delay: -11s; }
-.festive-snow span:nth-child(11) { left: 82%; animation-duration: 13s; animation-delay: -6s; }
-.festive-snow span:nth-child(12) { left: 88%; animation-duration: 18s; animation-delay: -10s; }
-.festive-snow span:nth-child(13) { left: 93%; animation-duration: 15s; animation-delay: -4s; }
-.festive-snow span:nth-child(14) { left: 97%; animation-duration: 17s; animation-delay: -12s; }
+.santa-hat-hero {
+  width: 38px;
+  top: -15px;
+  right: -13px;
+  transform: rotate(18deg);
+}
 
-@keyframes festiveFall {
-  0% {
-    transform: translate3d(0, -5vh, 0) rotate(0deg);
-    opacity: 0;
-  }
-  12% {
-    opacity: 0.72;
-  }
-  88% {
-    opacity: 0.55;
-  }
-  100% {
-    transform: translate3d(18px, 108vh, 0) rotate(220deg);
-    opacity: 0;
-  }
+.santa-hat-flipbook {
+  width: 40px;
+  top: -15px;
+  left: -12px;
+  transform: rotate(-16deg) scaleX(-1);
+}
+
+.santa-hat-footer {
+  width: 34px;
+  top: -14px;
+  right: -11px;
+  transform: rotate(18deg);
+}
+
+.xmas-holly {
+  position: absolute;
+  top: -14px;
+  right: 18px;
+  width: 56px;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4));
 }
 
 /* Warm Holiday Fairy String Lights under Sticky Header */
@@ -209,7 +213,6 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .festive-snow span,
   .festive-lights i {
     animation: none;
   }
@@ -2054,6 +2057,7 @@ button {
 }
 
 .visit-card {
+  position: relative;
   border: 1px solid var(--pine-border);
   border-radius: var(--radius-lg);
   padding: clamp(22px, 3.5vw, 36px);

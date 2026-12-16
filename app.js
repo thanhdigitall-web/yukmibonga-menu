@@ -1614,6 +1614,110 @@
     }
   });
 
+  function initFestiveSnow() {
+    const canvas = document.getElementById("snowCanvas");
+    if (!canvas) return;
+    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const speedScale = reduceMotion ? 0.5 : 1;
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let width = 0;
+    let height = 0;
+    let flakes = [];
+    let rafId = null;
+
+    function buildFlakes() {
+      const count = width < 640 ? 28 : 54;
+      flakes = Array.from({ length: count }, (_, i) => {
+        const layer = i % 3; // 0: far orb, 1: mid orb, 2: crystal star / gold sparkle
+        return {
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: layer === 0 ? 1.4 + Math.random() * 1.4 : layer === 1 ? 2.4 + Math.random() * 1.8 : 4.2 + Math.random() * 2.5,
+          vy: layer === 0 ? 0.45 + Math.random() * 0.4 : layer === 1 ? 0.75 + Math.random() * 0.6 : 1.05 + Math.random() * 0.65,
+          phase: Math.random() * Math.PI * 2,
+          sway: 0.35 + Math.random() * 0.75,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.025,
+          alpha: layer === 0 ? 0.32 + Math.random() * 0.25 : 0.52 + Math.random() * 0.34,
+          isGold: i % 7 === 0,
+          isCrystal: layer === 2 && i % 7 !== 0
+        };
+      });
+    }
+
+    function resizeCanvas() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      buildFlakes();
+    }
+
+    function drawCrystal(x, y, radius, rot, alpha) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+      ctx.strokeStyle = `rgba(255, 252, 245, ${alpha})`;
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      for (let k = 0; k < 3; k++) {
+        const a = (k * Math.PI) / 3;
+        const dx = Math.cos(a) * radius;
+        const dy = Math.sin(a) * radius;
+        ctx.moveTo(-dx, -dy);
+        ctx.lineTo(dx, dy);
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    let tick = 0;
+    function frame() {
+      if (document.hidden) {
+        rafId = requestAnimationFrame(frame);
+        return;
+      }
+      tick += 0.016;
+      ctx.clearRect(0, 0, width, height);
+
+      for (let i = 0; i < flakes.length; i++) {
+        const f = flakes[i];
+        f.y += f.vy * speedScale;
+        f.x += Math.sin(tick + f.phase) * f.sway * speedScale;
+        f.rot += f.vRot * speedScale;
+
+        if (f.y > height + 12) {
+          f.y = -12;
+          f.x = Math.random() * width;
+        }
+        if (f.x > width + 12) f.x = -12;
+        else if (f.x < -12) f.x = width + 12;
+
+        if (f.isCrystal) {
+          drawCrystal(f.x, f.y, f.r, f.rot, f.alpha);
+        } else {
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = f.isGold
+            ? `rgba(229, 190, 109, ${f.alpha})`
+            : `rgba(255, 252, 246, ${f.alpha})`;
+          ctx.fill();
+        }
+      }
+
+      rafId = requestAnimationFrame(frame);
+    }
+
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+    rafId = requestAnimationFrame(frame);
+  }
+
   // Initial render
   syncLangUI();
   applyStaticI18n();
@@ -1623,4 +1727,5 @@
   renderMenu();
   renderOriginalPagesStrip();
   renderTray();
+  initFestiveSnow();
 })();

@@ -45,18 +45,21 @@
 <body>
   <!-- Subtle dark stone texture overlay -->
   <div class="stone-bg" aria-hidden="true"></div>
-  <!-- Gentle Christmas & New Year 2027 snowfall -->
-  <div class="festive-snow" aria-hidden="true">
-    <span>❄</span><span>✦</span><span>❄</span><span>•</span><span>❄</span><span>✦</span><span>❄</span>
-    <span>•</span><span>❄</span><span>✦</span><span>❄</span><span>•</span><span>❄</span><span>✦</span>
-  </div>
+  <!-- Multi-layer lively Christmas & New Year 2027 snowfall canvas -->
+  <canvas id="snowCanvas" class="snow-canvas" aria-hidden="true"></canvas>
 
   <!-- Sticky Header -->
   <header class="site-header" id="top">
     <div class="container header-inner">
       <a href="#top" class="brand-lockup" aria-label="Yukmibonga Trang chủ">
-        <span class="brand-seal">
+        <span class="brand-seal has-santa-hat">
           <img src="./assets/logo-seal-black.png" alt="Logo Yukmibonga" width="38" height="38" class="brand-seal-img" />
+          <svg class="santa-hat santa-hat-header" viewBox="0 0 64 52" aria-hidden="true">
+            <path d="M12 36 C16 14, 34 6, 52 16 C44 18, 42 26, 46 36 Z" fill="#d63229" />
+            <path d="M12 36 C24 28, 36 28, 46 36 C42 22, 28 16, 12 36 Z" fill="#b4221b" opacity="0.35" />
+            <rect x="8" y="33" width="40" height="10" rx="5" fill="#ffffff" />
+            <circle cx="54" cy="17" r="6" fill="#ffffff" />
+          </svg>
         </span>
         <span class="brand-text">
           <span class="brand-kr">육미본가</span>
@@ -116,8 +119,14 @@
       <div class="container hero-frame">
         <div class="hero-content">
           <div class="hero-brand-row">
-            <div class="hero-logo-card">
+            <div class="hero-logo-card has-santa-hat">
               <img src="./assets/logo-black.png" alt="Yukmibonga Logo" />
+              <svg class="santa-hat santa-hat-hero" viewBox="0 0 64 52" aria-hidden="true">
+                <path d="M12 36 C16 14, 34 6, 52 16 C44 18, 42 26, 46 36 Z" fill="#d63229" />
+                <path d="M12 36 C24 28, 36 28, 46 36 C42 22, 28 16, 12 36 Z" fill="#b4221b" opacity="0.35" />
+                <rect x="8" y="33" width="40" height="10" rx="5" fill="#ffffff" />
+                <circle cx="54" cy="17" r="6" fill="#ffffff" />
+              </svg>
             </div>
             <div>
               <p class="hero-kr-title">육 미 본 가</p>
@@ -206,7 +215,13 @@
         </div>
 
         <!-- Interactive 3D Flipbook Menu at Top of Page -->
-        <div class="hero-flipbook" id="topFlipbook" aria-label="Menu lật trang Yukmibonga">
+        <div class="hero-flipbook has-santa-hat" id="topFlipbook" aria-label="Menu lật trang Yukmibonga">
+          <svg class="santa-hat santa-hat-flipbook" viewBox="0 0 64 52" aria-hidden="true">
+            <path d="M12 36 C16 14, 34 6, 52 16 C44 18, 42 26, 46 36 Z" fill="#d63229" />
+            <path d="M12 36 C24 28, 36 28, 46 36 C42 22, 28 16, 12 36 Z" fill="#b4221b" opacity="0.35" />
+            <rect x="8" y="33" width="40" height="10" rx="5" fill="#ffffff" />
+            <circle cx="54" cy="17" r="6" fill="#ffffff" />
+          </svg>
           <div class="flipbook-topbar">
             <span class="flipbook-badge">
               <span class="flipbook-dot" aria-hidden="true"></span>
@@ -369,6 +384,14 @@
       <!-- Reservation & Google Maps Section -->
       <section class="visit-section container" id="booking">
         <div class="visit-card">
+          <svg class="xmas-holly" viewBox="0 0 80 64" aria-hidden="true">
+            <path d="M40 30 C28 12, 10 14, 6 28 C16 32, 22 40, 38 34 Z" fill="#237a57" />
+            <path d="M40 30 C52 10, 70 12, 74 28 C64 32, 58 40, 42 34 Z" fill="#1a5c42" />
+            <path d="M40 34 C34 46, 36 56, 42 60 C46 54, 48 44, 42 34 Z" fill="#237a57" />
+            <circle cx="36" cy="29" r="5" fill="#d63229" />
+            <circle cx="44" cy="28" r="5" fill="#e2433a" />
+            <circle cx="40" cy="35" r="5" fill="#b8241d" />
+          </svg>
           <div class="visit-info">
             <span class="visit-festive-badge" data-i18n="visit_festive">✨ Giáng Sinh &amp; Năm Mới 2027</span>
             <p class="section-eyebrow" data-i18n="visit_eyebrow">ĐẶT BÀN &amp; CHỈ ĐƯỜNG</p>
@@ -478,8 +501,14 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <div class="footer-logo-badge">
+        <div class="footer-logo-badge has-santa-hat">
           <img src="./assets/logo-black.png" alt="Yukmibonga Logo" />
+          <svg class="santa-hat santa-hat-footer" viewBox="0 0 64 52" aria-hidden="true">
+            <path d="M12 36 C16 14, 34 6, 52 16 C44 18, 42 26, 46 36 Z" fill="#d63229" />
+            <path d="M12 36 C24 28, 36 28, 46 36 C42 22, 28 16, 12 36 Z" fill="#b4221b" opacity="0.35" />
+            <rect x="8" y="33" width="40" height="10" rx="5" fill="#ffffff" />
+            <circle cx="54" cy="17" r="6" fill="#ffffff" />
+          </svg>
         </div>
         <span class="brand-en">YUKMIBONGA · Premium Fresh Meat · Korea BBQ House</span>
       </div>
