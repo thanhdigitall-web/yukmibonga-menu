@@ -7,6 +7,8 @@
       nav_menu: "Xem Menu",
       hero_desc:
         "Tinh hoa thịt bò, sườn cừu & thịt heo ủ rượu vang chuẩn vị Hàn Quốc. Thưởng thức ngay Lunch Menu 150,000đ hoặc gọi món thịt chính kèm Quầy Salad & nước ngọt miễn phí.",
+      hero_festive: "Giáng Sinh An Lành & Năm Mới 2027 · Đặt bàn tiệc cuối năm",
+      visit_festive: "✨ Giáng Sinh & Năm Mới 2027",
       hero_lunch_deal: "Menu Trưa chỉ 150,000đ · Chọn 1 trong 9 món + Miễn phí Quầy Salad Bar →",
       hero_cta_flip: "Lật Menu Ngay",
       hero_cta_menu: "Xem Danh Sách Món",
@@ -96,6 +98,8 @@
       nav_menu: "메뉴 보기",
       hero_desc:
         "가성비 좋은 150,000đ 점심 특선(샐러드바 무료)부터 저온 와인 숙성 소갈비살, 양갈비 프렌치랙까지. 메인 고기 주문 시 샐러드바 & 탄산음료가 무료입니다.",
+      hero_festive: "메리 크리스마스 & 해피 뉴이어 2027 · 연말·새해 모임 예약",
+      visit_festive: "✨ 메리 크리스마스 & 2027 새해",
       hero_lunch_deal: "런치 메뉴 단돈 150,000đ · 9종 중 1개 선택 + 샐러드바 무료이용 →",
       hero_cta_flip: "메뉴 바로 넘기기",
       hero_cta_menu: "상세 메뉴 목록 보기",
@@ -185,6 +189,8 @@
       nav_menu: "View Menu",
       hero_desc:
         "Great-value 150,000đ Lunch Menu (with Free Salad Bar), wine-aged beef ribs, and New Zealand lamb French racks. Enjoy Free Salad Bar & Soda Refills with any main meat order.",
+      hero_festive: "Merry Christmas & Happy New Year 2027 · Book your festive table",
+      visit_festive: "✨ Christmas & New Year 2027",
       hero_lunch_deal: "Lunch Menu only 150,000đ · Choose 1 of 9 dishes + Free Salad Bar →",
       hero_cta_flip: "Flip Menu Now",
       hero_cta_menu: "Browse Dish List",
